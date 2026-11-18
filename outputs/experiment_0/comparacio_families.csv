@@ -1,0 +1,9 @@
+scope,family,selected_experiment_0,mae_experiment_0,selected_experiment_1,mae_experiment_1
+total,baseline,mitjana_4_setmanes,415.76339285714283,mitjana_4_setmanes,415.76339285714283
+total,ridge,ridge_1,1022.4626472166174,ridge_100,465.55899859589584
+total,random_forest,random_forest_leaf3,1042.9939735001062,random_forest_leaf3,447.04262415396965
+total,boosting,boosting_leaves15,899.3035051200612,boosting_leaves7,406.83979810640864
+products,baseline,mitjana_4_setmanes,1.0945265037432717,mitjana_4_setmanes,1.0945265037432717
+products,ridge,ridge_global,1.4138105542222743,ridge_global,1.073177258666013
+products,random_forest,random_forest_global,1.4396128675705995,random_forest_global,1.1169708433858625
+products,boosting,boosting_global,1.4268427585417718,boosting_global,1.1090640033011563

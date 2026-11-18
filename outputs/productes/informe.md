@@ -106,6 +106,6 @@ Les diferències entre productes també depenen del seu nivell i de la freqüèn
 
 Les previsions futures cobreixen 2016-05-23 — 2016-06-19. No es disposa dels valors reals d'aquest període.
 Executar només aquesta part: `.venv/bin/python -m ca2_forecast --products-only`.
-L'execució ha trigat aproximadament 145 segons en aquest ordinador.
+L'execució ha trigat aproximadament 137 segons en aquest ordinador.
 
 Referència: [scikit-learn: permutation feature importance](https://scikit-learn.org/stable/modules/permutation_importance.html).

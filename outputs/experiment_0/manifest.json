@@ -1,0 +1,412 @@
+{
+  "experiment": 0,
+  "configuration": {
+    "experiment": 0,
+    "folds": 12,
+    "horizon": 28,
+    "warmup": 371,
+    "samples_per_product": 32,
+    "seed": 42,
+    "calendar_columns": [
+      "wday",
+      "month",
+      "year",
+      "event_name_1",
+      "event_type_1",
+      "event_name_2",
+      "event_type_2",
+      "snap_CA"
+    ],
+    "categorical_columns": [
+      "wday",
+      "month",
+      "event_name_1",
+      "event_type_1",
+      "event_name_2",
+      "event_type_2"
+    ],
+    "numeric_columns": [
+      "year",
+      "snap_CA"
+    ],
+    "product_extra_columns": [
+      "dept_id"
+    ],
+    "model_parameters": "reuse_experiment_1_factories",
+    "selection_metric": "mean_validation_mae",
+    "reference_output_dir": "outputs",
+    "output_dir": "outputs/experiment_0"
+  },
+  "quality": {
+    "store": "CA_2",
+    "products": 3049,
+    "validation_days": 1913,
+    "observed_days": 1941,
+    "first_date": "2011-01-29",
+    "validation_end": "2016-04-24",
+    "observed_end": "2016-05-22",
+    "zero_total_days": 0,
+    "matching_product_histories": true,
+    "consecutive_days": true,
+    "missing_sales_cells": 0
+  },
+  "selection": {
+    "criterion": "minimum_mean_validation_mae",
+    "winner": {
+      "name": "mitjana_4_setmanes",
+      "family": "baseline",
+      "parameter": 0
+    },
+    "family_winners": {
+      "baseline": "mitjana_4_setmanes",
+      "boosting": "boosting_leaves15",
+      "ridge": "ridge_1",
+      "random_forest": "random_forest_leaf3"
+    },
+    "candidates": [
+      {
+        "name": "setmana_anterior",
+        "family": "baseline",
+        "parameter": 0
+      },
+      {
+        "name": "mitjana_4_setmanes",
+        "family": "baseline",
+        "parameter": 0
+      },
+      {
+        "name": "ridge_1",
+        "family": "ridge",
+        "parameter": 1
+      },
+      {
+        "name": "ridge_10",
+        "family": "ridge",
+        "parameter": 10
+      },
+      {
+        "name": "ridge_100",
+        "family": "ridge",
+        "parameter": 100
+      },
+      {
+        "name": "random_forest_leaf3",
+        "family": "random_forest",
+        "parameter": 3
+      },
+      {
+        "name": "random_forest_leaf10",
+        "family": "random_forest",
+        "parameter": 10
+      },
+      {
+        "name": "boosting_leaves7",
+        "family": "boosting",
+        "parameter": 7
+      },
+      {
+        "name": "boosting_leaves15",
+        "family": "boosting",
+        "parameter": 15
+      }
+    ]
+  },
+  "selection_counts": {
+    "setmana_anterior": 427,
+    "mitjana_4_setmanes": 1662,
+    "ridge_global": 626,
+    "random_forest_global": 101,
+    "boosting_global": 233
+  },
+  "selection_uses_final_period": false,
+  "final_period_status": "previously_examined_descriptive_only",
+  "training_sampling": "uniform_with_replacement_per_product_over_development_days_after_warmup",
+  "sampling_method": "inherited_ProductFeatures.training_sample",
+  "sampling_seeds": [
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+  ],
+  "aggregate_model_parameters": {
+    "ridge_1": {
+      "standardscaler": {
+        "copy": true,
+        "with_mean": true,
+        "with_std": true
+      },
+      "ridge": {
+        "alpha": 1,
+        "copy_X": true,
+        "fit_intercept": true,
+        "max_iter": null,
+        "positive": false,
+        "random_state": null,
+        "solver": "auto",
+        "tol": 0.0001
+      }
+    },
+    "ridge_10": {
+      "standardscaler": {
+        "copy": true,
+        "with_mean": true,
+        "with_std": true
+      },
+      "ridge": {
+        "alpha": 10,
+        "copy_X": true,
+        "fit_intercept": true,
+        "max_iter": null,
+        "positive": false,
+        "random_state": null,
+        "solver": "auto",
+        "tol": 0.0001
+      }
+    },
+    "ridge_100": {
+      "standardscaler": {
+        "copy": true,
+        "with_mean": true,
+        "with_std": true
+      },
+      "ridge": {
+        "alpha": 100,
+        "copy_X": true,
+        "fit_intercept": true,
+        "max_iter": null,
+        "positive": false,
+        "random_state": null,
+        "solver": "auto",
+        "tol": 0.0001
+      }
+    },
+    "random_forest_leaf3": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 0.8,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 3,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 150,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "random_forest_leaf10": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 0.8,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 10,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 150,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "boosting_leaves7": {
+      "categorical_features": "from_dtype",
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 10,
+      "learning_rate": 0.05,
+      "loss": "squared_error",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 250,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "quantile": null,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "boosting_leaves15": {
+      "categorical_features": "from_dtype",
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 10,
+      "learning_rate": 0.05,
+      "loss": "squared_error",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 250,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 10,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "quantile": null,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "product_model_parameters": {
+    "ridge_global": {
+      "standardscaler": {
+        "copy": true,
+        "with_mean": true,
+        "with_std": true
+      },
+      "ridge": {
+        "alpha": 100,
+        "copy_X": true,
+        "fit_intercept": true,
+        "max_iter": null,
+        "positive": false,
+        "random_state": null,
+        "solver": "auto",
+        "tol": 0.0001
+      }
+    },
+    "random_forest_global": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": 14,
+      "max_features": 0.8,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 15,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 64,
+      "n_jobs": 4,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "boosting_global": {
+      "categorical_features": "from_dtype",
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 10,
+      "learning_rate": 0.07,
+      "loss": "poisson",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 160,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 30,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "quantile": null,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "input_sha256": {
+    "sales_train_validation.csv": "a4ad89c7024a24db13cbaf160c7cca2c5869fbf3e5760019762cf81405a85594",
+    "sales_train_evaluation.csv": "54c062b7fa91179a3501aba8e7e8ffb7baeb42eb2968612d73df348f24add3d4",
+    "calendar.csv": "d12b5914ef03e66649adf5dd9e996e6602251c22b7a6af8f1f7e3aa12f8860f5"
+  },
+  "reference_files_sha256": {
+    "outputs/practica.html": "71338241ac867f9e601a2fede51c68faa9834366b1d3d993b95959edd0545e8a",
+    "outputs/informe.md": "507bc164a9886b3f1483a66df518fd3c51f2b12e468be28bc900c36af785ce5c",
+    "outputs/metriques_test.csv": "87bef03807112c612ca4bf000b55e957f6a5c2322bbbc4547154fab3beebbf72",
+    "outputs/importancia_variables.csv": "e711aaeaee69cd464348269276d0730c61f7474299996598272275742ad09ba7",
+    "outputs/comparacio_models.csv": "4d578403b050ec16c73f2fec87d100b35f8d80146cde368d3382e554e619b70e",
+    "outputs/previsio_28_dies.csv": "e181ad61779df2b9496694a88358b00fd112b0ba9d26fa4a2fbc0d9217477972",
+    "outputs/prediccions_test.csv": "977f99729871e8fd4c9c6de8423ec6b6e8bb45f5038518af6ed29e0bce3d89d3",
+    "outputs/manifest.json": "ef0570ab5b26b8a958448cdb600adb1627824a1d7a629989df08bf94912c34da",
+    "outputs/selection.json": "917748223fdbc111fc026de76f7cd1c4465ad7ea4161348760e5e41cb131547b",
+    "outputs/serie_diaria_ca2.csv": "18be90d68599d9626cef5504f9546cd625e69f971cda3ab8c10090677ae3578d",
+    "outputs/prediccions_validacio.csv": "142ea4ce331d497ab1fc0251649c12eccb1d7c8737fdd4a1173224bde19c41d7",
+    "outputs/validacio_blocs.csv": "0b53031862eef78348cf9eb0f35551888fb008dc565e569be3ff5d868d967c31",
+    "outputs/models/ca2_model.joblib": "75a00d0222205ecea335c57e2e755c711f0ccbb3a3ec7c418cbc2de191b4dc19",
+    "outputs/figures/02_comparacio_models.png": "71910764b130d3a05f8d530d00612737d2d8e5608c9a4f48c43c3181561f9fd0",
+    "outputs/figures/03_test_final.png": "67cd1954ac7c8fb916cda2e0bde6530f8feeca40f8a3d67a688e01b2fe631d05",
+    "outputs/figures/01_exploracio.png": "dcc7c9df45b3d81508c9c5a601befa9cbd355362db23bf700bf998b6cf7a956e",
+    "outputs/figures/05_errors_validacio.png": "64390968c2855e9861f2ab90b736a3879694847b9244baa9893d24d19654a964",
+    "outputs/figures/04_previsio.png": "96eb7f4570534b5bdb4a4e0bf07557bece21691ab70928ec80e4d38c01dae605",
+    "outputs/productes/informe.md": "453015550aea7ba50f4f724553ca613c94e8bf3d70ab43fb915bff5c3ed72986",
+    "outputs/productes/metriques_test.csv": "6b9779b89a0adba7db50e54f7a7dffc1d2887d743d91226f11e978f556f1b653",
+    "outputs/productes/importancia_variables.csv": "79003e1d698405375911ae6466a9c67881c1f0bb9a4e530a41cf51ae4799bd05",
+    "outputs/productes/resum_productes.csv": "4c0534e72a5dc9b8d4568de385d954fd4ff9250fd134e53b694275fa9064f3cf",
+    "outputs/productes/comparacio_models.csv": "15d6569d88fada49b86878523fb6473b69936a554e3328b5032f76d99aa0e301",
+    "outputs/productes/previsio_total_suma_productes.csv": "39ba88d2cc0b93c7359bdb4e475dd659d7eb638c557b70ba589dbecf8e77fba0",
+    "outputs/productes/detalls.sqlite.gz": "b2b6909461169571bdd85e24b3b2245f5cf92f231290ad2e064b9cf34c3d7745",
+    "outputs/productes/previsio_28_dies.csv": "76ac205febcb69c29761dadf4697a1537ed904ded8463bece41dfa7dddae6aff",
+    "outputs/productes/prediccions_test.csv": "34d47b1d46df74da148d4cbc307d62e663eb747bf6631cacd21929d3a2056c86",
+    "outputs/productes/detalls.sqlite": "ba5230085adff9cd05207e01705d4a0b319c993974d04e19923702af31919627",
+    "outputs/productes/comparacio_nivells.csv": "0bec8778795203e309e2d8e01fbe8deb8c1621bf8eaa8fdc903e577818026a99",
+    "outputs/productes/manifest.json": "3e062c4ea6d6a80211ae02b77c2c3def4f02f35bbb73d6b2a479af534ca1b435",
+    "outputs/productes/selection.json": "f7c340c1e5098d397671666a36db64d6b37102adec2377c8bc672329237b45b2",
+    "outputs/productes/validacio_blocs.csv": "07701f4f1aa005a0ce0887eea577e6ed112ce76f20076c9862b702c16448a96e",
+    "outputs/models/productes/boosting_global.joblib": "3bda5146919d3a10d1750acf77c1d33cba085a6eaa1e3ea057a4e388ea48db84",
+    "outputs/models/productes/random_forest_global.joblib": "7568985240b5e0c58cefae62c9d4e352f21686f7eff6218519a219fe9e109f5b",
+    "outputs/models/productes/ridge_global.joblib": "b6daf7bf5c00066430208b11fea8a1d021922df905755a33f1cb4d3b8c2fce9e",
+    "outputs/productes/figures/comparacio_productes.png": "74a643315d98aca16ef5eb9cf9e898f9197dc93098054b7983dcd0f326c59750",
+    "outputs/productes/figures/exemple_importancies.png": "e4326240830117f76361ee2db6977330092b571d44db7b4dadc82e5760cc3aae",
+    "outputs/productes/figures/exemple_prediccions.png": "6e42253d760f622262dbbdbb86240540b10e6eed146afb57a3fdea1d5f86fd9b",
+    "ca2_forecast/experiment_comparison.py": "26c8def7cd2ebd12530682f87e65d0d3bcb0bc0a12517eb6395654535a54acbb",
+    "ca2_forecast/product_reporting.py": "93bcd788c2d501b480321e65afc8c57f8339e7f5ea3066d89ec9db41f0ebbbd0",
+    "ca2_forecast/__init__.py": "6c5fac4043521c09326af0c4331f03a4d42eff6bf2c433303a4985709d1a14f9",
+    "ca2_forecast/features.py": "615450a9329c8133b718004e998621265d587d8b46507ad6a3835383880fdb3d",
+    "ca2_forecast/products.py": "440833370d25d67b1eccdcb7c60bf38f6b9c67b60ee27e769a3a29d4068ca3b3",
+    "ca2_forecast/product_models.py": "877a6b1f077d0d1abff1be43f7590e250baf657a629c739b30dfae3b31dcc963",
+    "ca2_forecast/product_features.py": "bafa1b89a47bfcfff90baf8ecba0bcd817237a08125fc1f68e5e10ab87e8f563",
+    "ca2_forecast/original_features.py": "64a1d12434dcb5c439e7cdb7a649c2df810cd2c724aa9f599d7c1d180562c91a",
+    "ca2_forecast/experiment_0.py": "92918005ee965a7a7bc8de6f5330ea991544588b0c1457ade21ba4d434ee7177",
+    "ca2_forecast/modeling.py": "1ed447f56fa4cfb14069a839a9bd357ef49c3368184c05fe1b1c4f72e274c620",
+    "ca2_forecast/__main__.py": "5d49c75e43c528f6c2d1803e1732f88a4e555888208b4c160732b97e049d4926",
+    "ca2_forecast/data.py": "d6d2bc93940459f00873ca9392b5797f840a8bc32cdfdd392cfc09e05f5d062d",
+    "ca2_forecast/reporting.py": "ebd5a8f4b37d57be8a9b2d1e3de3420d55168f9c1fe09923b95e30f8626ba193"
+  },
+  "experiment_1_preserved": true,
+  "baseline_parity_verified": true,
+  "source_sha256": {
+    "experiment_0.py": "92918005ee965a7a7bc8de6f5330ea991544588b0c1457ade21ba4d434ee7177",
+    "original_features.py": "64a1d12434dcb5c439e7cdb7a649c2df810cd2c724aa9f599d7c1d180562c91a",
+    "experiment_comparison.py": "26c8def7cd2ebd12530682f87e65d0d3bcb0bc0a12517eb6395654535a54acbb"
+  },
+  "versions": {
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0"
+  },
+  "elapsed_seconds": 72.15309295797488
+}

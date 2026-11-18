@@ -1,0 +1,16 @@
+{
+  "experiment": 0,
+  "folds": 12,
+  "horizon": 28,
+  "warmup": 371,
+  "samples_per_product": 32,
+  "seed": 42,
+  "calendar_columns": ["wday", "month", "year", "event_name_1", "event_type_1", "event_name_2", "event_type_2", "snap_CA"],
+  "categorical_columns": ["wday", "month", "event_name_1", "event_type_1", "event_name_2", "event_type_2"],
+  "numeric_columns": ["year", "snap_CA"],
+  "product_extra_columns": ["dept_id"],
+  "model_parameters": "reuse_experiment_1_factories",
+  "selection_metric": "mean_validation_mae",
+  "reference_output_dir": "outputs",
+  "output_dir": "outputs/experiment_0"
+}

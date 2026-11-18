@@ -142,7 +142,7 @@
     "random_forest_global": 219,
     "boosting_global": 328
   },
-  "elapsed_seconds": 145.05888341699028,
+  "elapsed_seconds": 137.44732483399275,
   "input_sales_sha256": "0e9b1f6c394cb3d652005a248128ee21be8b7b428dbe89ee902b6739fb25f62f",
   "python": "3.12.4",
   "versions": {
@@ -158,6 +158,6 @@
     "modeling.py": "1ed447f56fa4cfb14069a839a9bd357ef49c3368184c05fe1b1c4f72e274c620",
     "product_features.py": "bafa1b89a47bfcfff90baf8ecba0bcd817237a08125fc1f68e5e10ab87e8f563",
     "product_models.py": "877a6b1f077d0d1abff1be43f7590e250baf657a629c739b30dfae3b31dcc963",
-    "products.py": "3242f6ce428cd7d882db32761d848b66b799f1cd645e77805f8c1eec85fc906b"
+    "products.py": "440833370d25d67b1eccdcb7c60bf38f6b9c67b60ee27e769a3a29d4068ca3b3"
   }
 }
