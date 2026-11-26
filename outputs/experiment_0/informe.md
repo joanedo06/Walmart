@@ -92,9 +92,9 @@ No s'implementen ni feature engineering 2 ni mètodes estadístics addicionals.
 
 ## Conservació d'E1 i reproducció
 
-Tots els fitxers d'aquesta execució són dins de la carpeta independent d'E0.
+Els dos CSV comparatius de l’execució principal són a `outputs/experiment_1/`. Les repeticions amb una destinació pròpia guarden allí les seves comparacions.
 E1 es llegeix per comparar i no es torna a entrenar. Les empremtes de tots
-els seus fitxers existents es comproven al final i es registren a `manifest.json`.
+els seus fitxers de referència es comproven al final i es registren a `manifest.json`.
 La comanda rebutja una destinació existent o una carpeta protegida d'E1.
 
 ```bash
@@ -104,5 +104,5 @@ La comanda rebutja una destinació existent o una carpeta protegida d'E1.
 Per repetir-lo conservant també aquesta execució, cal una carpeta nova:
 
 ```bash
-.venv/bin/python -m ca2_forecast.experiment_0 --output-dir outputs/experiment_0_repeticio
+.venv/bin/python -m ca2_forecast.experiment_0 --output-dir outputs/experiment_0/repeticions/nova_execucio
 ```

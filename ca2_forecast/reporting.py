@@ -59,7 +59,7 @@ def create_figures(dataset, cv_summary, cv_predictions, test_predictions, foreca
     fig.savefig(figures / "01_exploracio.png")
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(11, 5), layout="constrained")
+    fig, ax = plt.subplots(figsize=(11, max(5, 0.4 * len(cv_summary))), layout="constrained")
     ordered = sorted(cv_summary, key=lambda r: r["mae_mean"], reverse=True)
     ax.barh([r["model"] for r in ordered], [r["mae_mean"] for r in ordered], xerr=[r["mae_std"] for r in ordered], color=["#26837d" if r["model"] == winner else "#9bb6ce" for r in ordered], capsize=3)
     ax.set(title="Validació temporal: MAE mitjà ± desviació entre blocs", xlabel="Error absolut mitjà (unitats/dia)")
@@ -237,8 +237,8 @@ Una extensió raonable seria provar models directes per horitzó i un índex de 
 
 ## 10. Reproducció i referències
 
-Des de l'arrel de la pràctica: `python -m ca2_forecast --output-dir outputs`.
-Vegeu `README.md` per preparar l'entorn i obrir `practica.py` amb Marimo.
+Des de l'arrel de la pràctica: `python -m ca2_forecast --output-dir outputs/experiment_1`.
+Vegeu `README.md` per preparar l'entorn i obrir `quaderns/analisi_experiment_1.py` amb Marimo.
 `manifest.json` registra versions, configuració i empremtes SHA-256 dels fitxers d'entrada.
 La llavor dels models és 42; petites diferències entre plataformes i versions són possibles.
 

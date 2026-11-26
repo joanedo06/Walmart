@@ -7,8 +7,8 @@ import unittest
 
 import numpy as np
 
-from ca2_forecast.experiment_0 import Experiment0Config, prepare_output, verify_preservation, fingerprint
-from ca2_forecast.original_features import CALENDAR_COLUMNS, OriginalEncoder, OriginalProductFeatures, calendar_rows
+from ca2_forecast.experiment_0.run import Experiment0Config, prepare_output, verify_preservation, fingerprint
+from ca2_forecast.experiment_0.original_features import CALENDAR_COLUMNS, OriginalEncoder, OriginalProductFeatures, calendar_rows
 from ca2_forecast.product_features import ProductFeatures
 
 

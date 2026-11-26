@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import zipfile
 
-from ca2_forecast.products import archive_product_details, read_product_detail
+from ca2_forecast.experiment_1.products import archive_product_details, read_product_detail
 from scripts.prepare_data import prepare_data
 
 

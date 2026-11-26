@@ -11,6 +11,6 @@
   "product_extra_columns": ["dept_id"],
   "model_parameters": "reuse_experiment_1_factories",
   "selection_metric": "mean_validation_mae",
-  "reference_output_dir": "outputs",
+  "reference_output_dir": "outputs/experiment_1",
   "output_dir": "outputs/experiment_0"
 }

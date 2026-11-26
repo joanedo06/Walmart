@@ -59,7 +59,7 @@ def prepare_data(archive: Path, output_dir: Path) -> dict[str, int]:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True, help="ZIP descarregat de M5 Forecasting Accuracy")
-    parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent.parent / "m5-forecasting-accuracy")
+    parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent.parent / "dades" / "m5-forecasting-accuracy")
     args = parser.parse_args()
     for filename, count in prepare_data(args.archive, args.output_dir).items():
         print(f"{filename}: {count:,} files de CA_2")

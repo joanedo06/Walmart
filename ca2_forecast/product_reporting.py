@@ -57,7 +57,7 @@ def write_product_report(out, summary, levels, manifest):
         for key in ("cv_mae_mean", "cv_mae_median", "cv_wape_pct"):
             row[key] = float(row[key])
     highest_volume = sorted(summary, key=lambda r:r["mean_units_development"], reverse=True)[:10]
-    from .products import read_product_detail
+    from .experiment_1.products import read_product_detail
     first = highest_volume[0]
     others = [r for r in summary if r["category"] != first["category"]]
     second = max(others or summary, key=lambda r:r["mean_units_development"])

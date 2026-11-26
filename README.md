@@ -3,17 +3,31 @@
 Predicció de les **unitats venudes cada dia a CA_2 durant 28 dies**, tant del total com de cadascun dels **3.049 productes** disponibles a M5.
 Es comparen errors i importàncies de les variables per producte. No es prediu facturació ni es prepara una submissió oficial a Kaggle.
 
+Els experiments tenen una entrada a `scripts/`: `scripts/experiment_0.py`, `scripts/experiment_1.py` i `scripts/experiment_2.py`. El disseny i els resultats de cada experiment són a [EXPERIMENTS.md](docs/EXPERIMENTS.md).
+
 ## Obrir la pràctica
 
-Els resultats d'una execució completa ja són a `outputs/`:
+| Quadern Marimo | Què hi pots consultar |
+| --- | --- |
+| `quaderns/analisi_experiment_0.py` | Calendari original, models i errors d’E0. |
+| `quaderns/analisi_experiment_1.py` | Anàlisi individual d’E1. |
+| `quaderns/analisi_experiment_2.py` | Variants, selecció i errors d’E2. |
+| `quaderns/comparacio_experiments.py` | Comparació directa d’E0, E1 i E2, amb el detall dels canvis entre E1 i E2. |
 
-- **`outputs/informe.md`**: informe amb metodologia, taules i conclusions.
-- **`outputs/practica.html`**: versió del quadern per llegir al navegador, sense instal·lar res.
-- **`practica.py`**: quadern Marimo amb comparador interactiu de models i de dos productes escollits entre els 3.049.
-- **`outputs/previsio_28_dies.csv`**: prediccions del 23/05/2016 al 19/06/2016.
-- **`outputs/productes/informe.md`**: informe de l'experiment per productes.
-- **`outputs/productes/resum_productes.csv`**: selecció i errors de tots els productes.
-- **`outputs/productes/importancia_variables.csv`**: importància per producte, model i variable.
+Els tres quaderns individuals segueixen les mateixes onze seccions. Les taules, figures i importàncies d’E0 i E2 es carreguen de la subcarpeta `analisi/` de cada experiment. El botó de reproducció genera una nova execució i en mostra els resultats. També hi ha una vista HTML de l’execució guardada a `outputs/experiment_0/analisi.html` i `outputs/experiment_2/analisi.html`. Per canviar els selectors, obre el quadern Marimo.
+
+Per obrir un quadern, executa `uv run marimo edit quaderns/analisi_experiment_0.py` des d’aquesta carpeta i substitueix el nom pel que vulguis consultar.
+
+
+Els resultats s’agrupen a `outputs/experiment_0/`, `outputs/experiment_1/` i `outputs/experiment_2/`. Per consultar E1:
+
+- **`outputs/experiment_1/informe.md`**: informe amb metodologia, taules i conclusions.
+- **`outputs/experiment_1/practica.html`**: versió del quadern per llegir al navegador, sense instal·lar res.
+- **`quaderns/analisi_experiment_1.py`**: quadern Marimo amb comparador interactiu de models i de dos productes escollits entre els 3.049.
+- **`outputs/experiment_1/previsio_28_dies.csv`**: prediccions del 23/05/2016 al 19/06/2016.
+- **`outputs/experiment_1/productes/informe.md`**: informe de l'experiment per productes.
+- **`outputs/experiment_1/productes/resum_productes.csv`**: selecció i errors de tots els productes.
+- **`outputs/experiment_1/productes/importancia_variables.csv`**: importància per producte, model i variable.
 
 La còpia de GitHub inclou el codi, l'HTML, els informes, els resums i els detalls comprimits dels productes. Les dades M5 originals, l'entorn virtual, els models entrenats i els CSV de diagnòstic més voluminosos no es versionen. En consultar un producte, el quadern restaura automàticament `detalls.sqlite.gz` a una base local; per veure els resultats publicats no cal descarregar M5 ni tornar a entrenar.
 
@@ -21,13 +35,13 @@ Amb [uv](https://docs.astral.sh/uv/), des d'aquesta carpeta:
 
 ```bash
 uv sync --locked
-uv run marimo edit practica.py
+uv run marimo edit quaderns/analisi_experiment_1.py
 ```
 
 També hi ha un entorn local `.venv` ja preparat en aquest ordinador:
 
 ```bash
-.venv/bin/marimo edit practica.py
+.venv/bin/marimo edit quaderns/analisi_experiment_1.py
 ```
 
 ## Executar tots els experiments
@@ -42,17 +56,17 @@ Alternativa amb l'entorn preparat:
 .venv/bin/python -m ca2_forecast
 ```
 
-En aquest ordinador els CSV de `m5-forecasting-accuracy/` ja estan filtrats per CA_2.
+En aquest ordinador els CSV de `dades/m5-forecasting-accuracy/` ja estan filtrats per CA_2.
 En una còpia nova de GitHub, descarrega el ZIP de [M5 Forecasting — Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data) amb el teu compte de Kaggle. Prepara només les files de CA_2 amb:
 
 ```bash
-uv run python scripts/prepare_data.py --archive /ruta/m5-forecasting-accuracy.zip
+uv run python scripts/prepare_data.py --archive dades/m5-forecasting-accuracy.zip
 ```
 
 L'script no modifica el ZIP i exigeix una carpeta de destinació que encara no existeixi. També accepta `--output-dir` per preparar una còpia alternativa. Les dades només calen per tornar a executar els experiments, no per consultar els resultats inclosos.
 
 El programa llegeix les dades i regenera els resultats; no modifica els CSV d'entrada.
-La carpeta `outputs/` es pot regenerar. Per conservar una execució, tria una altra carpeta:
+La carpeta `outputs/experiment_1/` es pot regenerar. Per conservar una execució, tria una altra carpeta:
 
 ```bash
 .venv/bin/python -m ca2_forecast --output-dir outputs_alternatius
@@ -96,20 +110,31 @@ MAE i RMSE estan definits també quan no hi ha vendes. WAPE queda buit si el vol
 ## Estructura del codi
 
 ```text
-practica.py                 Quadern Marimo
+quaderns/analisi_experiment_1.py                 Quadern Marimo
 ca2_forecast/
   data.py                   Lectura, agregació i controls de qualitat
   features.py               Calendari, retards i finestres sense filtracions
   modeling.py               Candidats, referències i mètriques
-  __main__.py               Validació, test, reentrenament i exportació
+  __main__.py               Entrada de python -m ca2_forecast
+  original_features.py      Compatibilitat amb els models d’E0 ja guardats
+  experiment_0/
+    run.py                  Entrenament, validació i previsió amb calendari original
+    original_features.py    Codificació de les variables originals
+    experiment_comparison.py  Taules i informe E0–E1 que genera E0
+  experiment_1/
+    run.py                  Validació, test i previsió amb retards i mitjanes
+    products.py             Entrenament i resultats per producte d’E1
+  experiment_2/             Variables, variants, entrenament i informe d’E2
+  analisi/                  Diagnòstics compartits dels quaderns E0 i E2
+  notebook_results.py       Lectura i gràfics per comparar els experiments
   reporting.py              Figures i informe
   product_features.py       Variables vectoritzades amb historials independents
   product_models.py         Models globals, errors i importàncies locals
-  products.py               Experiment complet per als 3.049 productes
   product_reporting.py      Informe i figures de l'experiment per productes
-tests/test_forecasting.py   Proves dels riscos temporals i les mètriques
-tests/test_products.py      Independència d'historials, permutacions i zeros
-outputs/
+tests/test_experiment_1.py  Proves del total i dels productes d’E1
+outputs/experiment_0/       Resultats i anàlisi del calendari original
+outputs/experiment_2/       Resultats i anàlisi de les variants
+outputs/experiment_1/
   serie_diaria_ca2.csv       Sèrie agregada i contribucions per categoria
   comparacio_models.csv      Mitjana i dispersió de resultats en validació
   validacio_blocs.csv        Mètriques per model i bloc
@@ -134,14 +159,14 @@ Les importàncies són descriptives, amb predictors correlacionats i només 28 d
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
-.venv/bin/marimo check practica.py
-.venv/bin/marimo export html practica.py -o outputs/practica.html
+.venv/bin/marimo check quaderns/analisi_experiment_1.py
+.venv/bin/marimo export html quaderns/analisi_experiment_1.py -o outputs/experiment_1/practica.html
 ```
 
 Les proves comproven especialment que alterar totes les vendes del període futur no canvia cap variable dels 28 dies a predir.
 També comproven que les permutacions d'importància no mouen valors d'un producte a un altre, l'alineació amb les variables del model agregat i el tractament de mètriques no definides.
 Les proves de distribució comproven la restauració dels resultats comprimits i el filtratge de les dades des del ZIP.
-`uv.lock` fixa les dependències. `outputs/manifest.json` registra les versions de l'execució concreta i les empremtes de les dades. No s'ha modificat l'entorn de la carpeta pare.
+`uv.lock` fixa les dependències. `outputs/experiment_1/manifest.json` registra les versions de l'execució concreta i les empremtes de les dades. No s'ha modificat l'entorn de la carpeta pare.
 
 ## Fonts
 
