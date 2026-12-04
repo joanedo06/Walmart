@@ -13,7 +13,7 @@
     "missing_sales_cells": 0
   },
   "folds": 12,
-  "winner": "esdeveniments \u00b7 boosting_leaves7",
+  "winner": "tendencia_preus \u00b7 boosting_setmanal",
   "test_dates": [
     "2016-04-25",
     "2016-04-26",

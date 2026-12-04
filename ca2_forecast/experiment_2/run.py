@@ -17,6 +17,7 @@ from ..features import WARMUP
 from ..modeling import CANDIDATES, baseline_predict, build_model, rolling_origins
 from ..product_models import LEARNED_MODELS, product_baselines, product_model
 from ..reporting import write_csv
+from .boosting_setmanal import PRODUCT_VARIANTS, WEEKLY_VARIANTS, run_weekday_boosting, weekly_predictions
 from .design import Design
 from .report import write_report
 
@@ -32,12 +33,12 @@ def predictions(design, scope, cutoff, seed, wanted=None):
         train = design.total_rows(np.arange(WARMUP, cutoff), cutoff)
         future = design.total_rows(np.arange(cutoff, cutoff + HORIZON), cutoff)
         labels = history[WARMUP:]
-        models = {c.name: c for c in CANDIDATES if c.family != "baseline"}
+        models = {c.name: c for c in CANDIDATES if c.family not in ("baseline", "boosting")}
     else:
         baselines = product_baselines(design.sales[:, :cutoff])
         train, labels = design.product_sample(cutoff, seed)
         future = design.product_future(cutoff)
-        models = dict.fromkeys(LEARNED_MODELS)
+        models = [m for m in LEARNED_MODELS if m != "boosting_global"]
     for name, values in baselines.items():
         if wanted is None or ("referencia", name) in wanted:
             yield ("referencia", name), values
@@ -51,6 +52,12 @@ def predictions(design, scope, cutoff, seed, wanted=None):
             model.fit(x_train, labels)
             values = np.maximum(model.predict(x_future), 0).reshape(-1, HORIZON)
             yield (variant, name), values
+
+    for variant in (WEEKLY_VARIANTS if scope == "total" else PRODUCT_VARIANTS):
+        key = (variant, "boosting_setmanal")
+        if wanted is None or key in wanted:
+            values = weekly_predictions(design, cutoff, seed, variant)
+            yield key, values.sum(axis=0, keepdims=True) if scope == "total" else values
 
 
 def validate(design, data, out):
@@ -92,8 +99,11 @@ def compare_and_select(errors, reference, out):
             mae = float(values.mean())
             if variant == "referencia":
                 np.testing.assert_allclose(mae, e1[model], rtol=1e-6)
+            ref_model = model
+            if model == "boosting_setmanal":
+                ref_model = "boosting_leaves7" if scope == "total" else "boosting_global"
             comparisons.append(dict(nivell=scope, variant=variant, model=model,
-                                    mae_e1=e1[model], mae_e2=mae, reduccio_mae=e1[model] - mae))
+                                    mae_e1=e1[ref_model], mae_e2=mae, reduccio_mae=e1[ref_model] - mae))
         indices = np.stack(list(scores.values())).argmin(axis=0)
         selections[scope] = [keys[index] for index in indices]
     write_csv(out / "comparacio_e1_e2.csv", comparisons)
@@ -135,9 +145,12 @@ def evaluate(design, data, selections, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "dades" / "m5-forecasting-accuracy")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs/experiment_2")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--boosting-setmanal", action="store_true",
+                        help="Avalua i genera previsions de producte amb ajust setmanal per departament.")
     args = parser.parse_args()
-    out = args.output_dir.resolve()
+    folder = "experiment_2_boosting_setmanal" if args.boosting_setmanal else "experiment_2"
+    out = (args.output_dir or ROOT / "outputs" / folder).resolve()
     if out.exists():
         parser.error("La carpeta de resultats ja existeix. Tria una carpeta nova amb --output-dir.")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -153,11 +166,14 @@ def main():
                     raise ValueError(f"{name} difereix de les dades de referència d'E1")
         data = load_dataset(args.data_dir)
         design = Design(data, args.data_dir / "sell_prices.csv")
-        scores = validate(design, data, dest)
-        selections = compare_and_select(scores, reference, dest)
-        record = {"total": selections["total"][0], "productes": dict(zip(design.items, selections["productes"]))}
-        (dest / "seleccio.json").write_text(json.dumps(record, indent=2))
-        evaluate(design, data, selections, dest)
-        write_report(dest, reference)
+        if args.boosting_setmanal:
+            run_weekday_boosting(design, data, dest)
+        else:
+            scores = validate(design, data, dest)
+            selections = compare_and_select(scores, reference, dest)
+            record = {"total": selections["total"][0], "productes": dict(zip(design.items, selections["productes"]))}
+            (dest / "seleccio.json").write_text(json.dumps(record, indent=2))
+            evaluate(design, data, selections, dest)
+            write_report(dest, reference)
         dest.rename(out)
     print(f"Resultats a {out}", flush=True)

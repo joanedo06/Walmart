@@ -88,16 +88,36 @@ repetir una execució, indica una carpeta nova amb `--output-dir`.
 | features.py | Distàncies, tendència i preus històrics per producte. |
 | design.py | Afegeix cada grup de variables a les mateixes files d’E1. |
 | run.py | Entrena, valida, selecciona i prediu. |
+| boosting_setmanal.py | Entrena les cinc variants del boosting i ajusta les prediccions per departament i dia de la setmana. |
 | report.py | Escriu l’informe amb els resultats dels CSV. |
 
 - **Esdeveniments.** Dies des de l’esdeveniment anterior i fins al següent del calendari, comptant les dues columnes d’esdeveniments. Valen zero el mateix dia i −1 quan el calendari s’acaba sense cap esdeveniment en aquella direcció.
 - **Tendència.** Mitjana de vendes dels darrers 28 dies observats menys la dels 28 anteriors. Es calcula per botiga o per producte i es manté durant el bloc.
 - **Preus.** Per a cada producte es manté l’últim preu setmanal conegut abans de l’origen. Es considera observada una setmana quan ja n’ha passat almenys un dia. S’inclouen el preu, el quocient respecte a la mediana de les setmanes amb preu observat i el canvi percentual respecte a set dies abans. Per a dates dins del bloc, aquesta comparació també aplica el preu congelat. Si falta històric, s’utilitzen indicadors explícits i valors neutres (preu 0, quocient 1 o canvi 0).
-- **Conjunt.** Combina esdeveniments i tendència per al total. Per als productes inclou també els preus.
+- **Conjunt.** Combina esdeveniments i tendència als models entrenats directament sobre el total. Els models per producte, inclòs el boosting que després suma les prediccions, combinen també els preus.
 
-Cada fila d’entrenament pertany a un bloc històric de 28 dies alineat amb el bloc de previsió. Les variables noves de vendes i preus utilitzen l’històric anterior a aquell bloc. Es conserva el mostreig d’E1 de 32 dates per producte, els models, les llavors i els 12 blocs. La selecció minimitza el MAE mitjà de validació entre variants, models i referències, tant al total com individualment per als 3.049 productes. L’E1 guardat serveix de comparació.
+Cada fila d’entrenament pertany a un bloc històric de 28 dies alineat amb el bloc de previsió. Les variables noves de vendes i preus utilitzen l’històric anterior a aquell bloc. Ridge i Random Forest mantenen les 32 dates per producte d’E1. Les variants del boosting setmanal utilitzen les mateixes 96 dates per producte. Tots es comparen en els mateixos 12 blocs. La selecció minimitza el MAE mitjà de validació entre variants, models i referències, tant al total com individualment per als 3.049 productes. L’E1 guardat serveix de comparació.
+
+La variant `tendencia_recent` participa en la selecció per producte. Incorpora mitjanes recents, la freqüència de dies amb venda, els dies des de l’última venda i les vendes del mateix dia de la setmana. Cada valor es calcula amb l’històric disponible a l’inici del bloc. Després de l’ajust per departament, arrodoneix a unitats senceres. A cada setmana de previsió, assigna les unitats pendents als dies amb les fraccions més grans perquè la suma coincideixi amb el volum setmanal arrodonit de l’article.
 
 Els resultats són a [outputs/experiment_2/informe.md](../outputs/experiment_2/informe.md).
-`comparacio_e1_e2.csv` mostra l’efecte de cada variant respecte al mateix model d’E1.
+`comparacio_e1_e2.csv` compara cada variant amb el model corresponent d’E1. Per al boosting setmanal, la referència és el boosting d’E1 de cada nivell.
 `seleccio.json` recull les decisions preses abans del test. Els CSV de test inclouen
 els valors observats i els CSV de previsió cobreixen els 28 dies posteriors.
+
+### Boosting per reduir l’error del total diari
+
+El boosting de l’experiment 2 prediu les vendes de cada producte i les suma per dia. El criteri de comparació és el MAE d’aquesta suma, en unitats per dia de botiga. Les variants esdeveniments, tendència, preus, tendència amb preus i conjunt comparteixen els retards d’E2, inclòs `lag_371`. La comparació de 32 i 96 dates de la taula següent correspon a la variant amb preus. Augmenta la mostra de 32 a 96 dates per producte. Després ajusta les previsions amb les vendes recents de cada departament.
+
+Per exemple, per ajustar els dissabtes es compara la mediana dels quatre dissabtes anteriors amb la dels quatre dissabtes previstos del departament. Les previsions de dissabte dels seus productes es multipliquen per l’arrel quadrada del quocient entre la mediana observada i la prevista. Això corregeix parcialment el nivell i conserva les diferències entre els quatre dissabtes previstos.
+
+| MAE del total diari | Boosting amb preus original | 96 dates per producte | 96 dates i ajust setmanal |
+| --- | ---: | ---: | ---: |
+| Primers 8 blocs de validació, utilitzats per investigar variants | 386,52 | 385,16 | 344,38 |
+| Últims 4 blocs de validació, amb la variant ja fixada | 395,01 | 374,46 | 352,67 |
+| Validació completa | 389,35 | 381,59 | 347,14 |
+| Test final de 28 dies | 365,83 | 411,70 | 385,70 |
+
+La millora en validació arriba a 9 dels 12 blocs. El cap de setmana continua concentrant els errors més grans. Els dies 19 i 20 de març de 2016 les vendes van baixar bruscament. El diumenge 20 la botiga va vendre 2.300 unitats, davant de les 5.661 previstes pel boosting original i les 5.569 de la variant. El test final també mostra un límit de la correcció: en aquell període la variant subestima les vendes en 331 unitats diàries de mitjana, davant de les 265 de l’original.
+
+Es pot repetir la comparació en una carpeta nova amb `uv run python scripts/experiment_2.py --boosting-setmanal --output-dir outputs/repeticio_boosting_setmanal`. Els resultats inclouen les [mètriques per bloc](../outputs/experiment_2_boosting_setmanal/metriques_blocs.csv), els [totals diaris](../outputs/experiment_2_boosting_setmanal/total_diari.csv), el [MAE de validació de cada producte](../outputs/experiment_2_boosting_setmanal/mae_validacio_productes.csv) i la [previsió dels 28 dies següents](../outputs/experiment_2_boosting_setmanal/previsio_productes.csv).

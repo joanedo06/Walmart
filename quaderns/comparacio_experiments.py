@@ -69,7 +69,7 @@ def _(np, results):
 @app.cell(hide_code=True)
 def _(Figure, mo, results, summary, winners):
     _figure = Figure(figsize=(12, 3.5), layout="constrained")
-    _metrics = [("MAE test total", "Total directe", "unitats/dia"),
+    _metrics = [("MAE test total", "Total de la botiga", "unitats/dia"),
                 ("MAE test producte", "Producte mitjà", "unitats/producte/dia"),
                 ("MAE test suma productes", "Suma de les prediccions", "unitats/dia")]
     for _ax, (_metric, _title, _units) in zip(_figure.subplots(1, 3), _metrics):
@@ -85,8 +85,8 @@ def _(Figure, mo, results, summary, winners):
         mo.md("## Els tres experiments en les mateixes dates"),
         mo.ui.table([{"Experiment": e, "Selecció del total": winners[e], **s}
                      for e, s in summary.items()], selection=None),
-        mo.md(f"**D’E1 a E2**, el MAE del total baixa {_cv:.2f} unitats/dia en validació i puja "
-              f"{_test:.2f} al test. Per producte, el MAE del test baixa {_product:.4f} unitats/producte/dia. "
+        mo.md(f"**D’E1 a E2**, el MAE del total baixa {_cv:.2f} unitats/dia en validació. El canvi al test és de "
+              f"{_test:+.2f} unitats/dia. Per producte, el MAE del test baixa {_product:.4f} unitats/producte/dia. "
               "El test final ja s’havia examinat i té valor descriptiu."),
         mo.md("### Errors al test del 25 d’abril al 22 de maig de 2016"),
         _figure,
@@ -101,7 +101,7 @@ def _(cv_series, mo, results):
     _wins = sum(v > 0 for v in _gain.values())
     mo.vstack([
         mo.md("### En quins blocs canvia el rendiment?"),
-        results.timeline(cv_series, "MAE (unitats/dia)", "Total directe · mètode seleccionat de cada experiment"),
+        results.timeline(cv_series, "MAE (unitats/dia)", "Total diari · mètode seleccionat de cada experiment"),
         mo.md(f"Amb el mètode seleccionat en cada experiment, E2 redueix el MAE respecte d’E1 en **{_wins} dels 12 blocs**. "
               "Cada punt correspon a la data d’inici del bloc."),
         results.timeline({"MAE E1 menys MAE E2": _gain}, "Guany d’E2 (unitats/dia)", zero=True),
@@ -117,7 +117,7 @@ def _(forecasts, mo, results, test_series):
         mo.md("### Vendes observades i predites al test"),
         results.timeline(_test, "Unitats/dia"),
         mo.md("### Previsió posterior al test · 23 de maig a 19 de juny de 2016\n\n"
-              "Les tres línies mostren les previsions directes del total després del reentrenament."),
+              "Les tres línies mostren les previsions del total després del reentrenament."),
         results.timeline(forecasts, "Unitats/dia"),
     ])
     return
@@ -223,7 +223,7 @@ def _(Figure, comparison_scope, comparisons, experiment_dir, mo, np, results, va
            if r["nivell"] == _scope and r["variant"] in ("referencia", variant.value)]
     _data = [{"Model": r["model"], "E0": _reference[r["model"]]["mae_experiment_0"],
               "E1": _reference[r["model"]]["mae_experiment_1"], "E2": float(r["mae_e2"])}
-             for r in _e2]
+             for r in _e2 if r["model"] in _reference]
     _fig = Figure(figsize=(9, max(3, 0.6 * len(_data))), layout="constrained")
     _ax = _fig.subplots()
     _y = np.arange(len(_data))

@@ -31,7 +31,7 @@ def product_importance_figure(details, model, relative=True):
         ax.set(title=detail["summary"]["item_id"], xlabel="Augment del MAE (%)" if relative else "Augment del MAE (unitats/dia)")
         if relative and all(mapping[f][metric] is None for f in features):
             ax.text(0.5, 0.5, "Percentatge no definit: MAE original zero", transform=ax.transAxes, ha="center")
-    rows = [{"feature": f, **{f"{label}_{key}": mapping[f][key]
+    rows = [{"feature": f, **{(key if len(details) == 1 else f"{label}_{key}"): mapping[f][key]
                              for label, mapping in zip("AB", mappings)
                              for key in ("mae_increase", "std", "mae_increase_pct")}} for f in features]
     return fig, rows

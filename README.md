@@ -11,10 +11,11 @@ Els experiments tenen una entrada a `scripts/`: `scripts/experiment_0.py`, `scri
 | --- | --- |
 | `quaderns/analisi_experiment_0.py` | Calendari original, models i errors d’E0. |
 | `quaderns/analisi_experiment_1.py` | Anàlisi individual d’E1. |
-| `quaderns/analisi_experiment_2.py` | Variants, selecció i errors d’E2. |
+| [Projecte de predicció de vendes de Walmart](quaderns/projecte_prediccio_vendes_walmart.py) | Presentació d’E2 amb els temps de cada apartat. |
+| [Anàlisi de les prediccions](quaderns/analisi_experiment_2.py) | Reproducció, variants, selecció i errors d’E2. |
 | `quaderns/comparacio_experiments.py` | Comparació directa d’E0, E1 i E2, amb el detall dels canvis entre E1 i E2. |
 
-Els tres quaderns individuals segueixen les mateixes onze seccions. Les taules, figures i importàncies d’E0 i E2 es carreguen de la subcarpeta `analisi/` de cada experiment. El botó de reproducció genera una nova execució i en mostra els resultats. També hi ha una vista HTML de l’execució guardada a `outputs/experiment_0/analisi.html` i `outputs/experiment_2/analisi.html`. Per canviar els selectors, obre el quadern Marimo.
+Les taules, figures i importàncies d’E0 i E2 es carreguen de la subcarpeta `analisi/` de cada experiment. El botó de reproducció dels quaderns d’anàlisi genera una nova execució i en mostra els resultats. També pots descarregar la [presentació d’E2 en HTML](outputs/experiment_2/presentacio.html), l’[anàlisi d’E2 en HTML](outputs/experiment_2/analisi.html) i l’[anàlisi d’E0 en HTML](outputs/experiment_0/analisi.html). Per canviar els selectors, obre el quadern Marimo.
 
 Per obrir un quadern, executa `uv run marimo edit quaderns/analisi_experiment_0.py` des d’aquesta carpeta i substitueix el nom pel que vulguis consultar.
 

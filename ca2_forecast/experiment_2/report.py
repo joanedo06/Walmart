@@ -20,21 +20,24 @@ def write_report(out, reference):
     lines = [
         "# Experiment 2 · Variables afegides a E1",
         "",
-        "Cada variant conserva els models i les variables d’E1. Les proves individuals afegeixen "
+        "Les variants del boosting utilitzen les mateixes 96 dates per producte i un ajust setmanal per departament. Les proves individuals afegeixen "
         "la distància als esdeveniments, el canvi de tendència o, per producte, el preu. "
         "La variant conjunta incorpora tots els grups aplicables. El preu previst es manté "
         "igual al darrer preu observat durant els 28 dies.",
+        "La variant `tendencia_recent` afegeix informació de les vendes disponibles a l'origen "
+        "de cada bloc. Arrodoneix les previsions diàries mantenint el volum arrodonit de cada "
+        "producte i setmana.",
         "",
         "## Validació",
         "",
         "Millor model supervisat de cada variant en els mateixos 12 blocs. "
-        "La columna E1 correspon al mateix model. Un guany positiu indica menys error.",
+        "Per al boosting setmanal, E1 correspon al boosting de referència del nivell avaluat. Un guany positiu indica menys error.",
         "",
         "| Nivell | Variant | Model | MAE E1 | MAE E2 | Guany |",
         "| --- | --- | --- | ---: | ---: | ---: |",
     ]
     for scope in ("total", "productes"):
-        for variant in ("esdeveniments", "tendencia", "preus", "conjunt"):
+        for variant in ("esdeveniments", "tendencia", "preus", "tendencia_preus", "conjunt", "tendencia_recent"):
             group = [row for row in comparison if row["nivell"] == scope and row["variant"] == variant]
             if group:
                 best = min(group, key=lambda row: float(row["mae_e2"]))
@@ -52,9 +55,11 @@ def write_report(out, reference):
         "Aquest període ja s’havia examinat amb E1. Les seleccions es fixen amb la validació "
         "i els resultats següents tenen valor descriptiu.", "",
         "| Objectiu | MAE E1 | MAE E2 |", "| --- | ---: | ---: |",
-        f"| Total directe (unitats/dia) | {float(e1_total['mae']):.3f} | {float(test['total']['mae']):.3f} |",
+        f"| Model triat per al total (unitats/dia) | {float(e1_total['mae']):.3f} | {float(test['total']['mae']):.3f} |",
         f"| Producte mitjà (unitats/producte/dia) | {float(e1_products['product_mae_mean']):.3f} "
         f"| {float(test['productes']['mae']):.3f} |",
+        f"| WAPE diari per producte (%) | {float(e1_products['product_wape_pct']):.2f} "
+        f"| {float(test['productes']['wape_pct']):.2f} |",
         f"| Suma dels productes (unitats/dia) | {float(e1_products['store_mae']):.3f} "
         f"| {float(test['productes']['mae_total']):.3f} |",
         "", "Les previsions del 23 de maig al 19 de juny de 2016 són a "
