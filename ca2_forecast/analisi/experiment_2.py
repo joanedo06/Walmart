@@ -66,6 +66,29 @@ def product_importance_details(output_dir, item_ids, model, summaries_by_item, m
     return details
 
 
+def figura_importancia_total(importance_rows):
+    weekdays = ("Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge")
+    labels = {f"weekday_{day}": name for day, name in enumerate(weekdays)}
+    labels["same_weekday_mean_4_shift28"] = "Mitjana històrica del mateix dia"
+    ranked = sorted(importance_rows, key=lambda row: float(row["augment_mae"]), reverse=True)
+    rows = [
+        {"Variable": labels.get(row["variable"], row["variable"]),
+         "Augment del MAE (unitats/dia)": round(float(row["augment_mae"]), 2),
+         "Desviació entre permutacions": round(float(row["desviacio"]), 2)}
+        for row in ranked
+    ]
+    top = rows[:5]
+    effects = [float(row["augment_mae"]) for row in ranked[:5]]
+    deviations = [float(row["desviacio"]) for row in ranked[:5]]
+    fig, ax = plt.subplots(figsize=(8, 2.8), layout="constrained")
+    bars = ax.barh([row["Variable"] for row in top], effects, xerr=deviations, capsize=3, color="#26837d")
+    ax.bar_label(bars, labels=[f"{effect:.1f}".replace(".", ",") for effect in effects], padding=4)
+    ax.margins(x=0.16)
+    ax.invert_yaxis()
+    ax.set_xlabel("Augment del MAE del total (unitats/dia)")
+    return fig, rows
+
+
 def figura_reduccio_total(scores, dies):
     changes = [dies * float(row["improvement_eur_day"]) for row in scores]
     fig, ax = plt.subplots(figsize=(10, 6), layout="constrained")

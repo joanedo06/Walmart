@@ -34,6 +34,7 @@ def _():
     from ca2_forecast.analisi.experiment_2 import (
         diagnostic_selectors,
         figura_canvis_per_producte,
+        figura_importancia_total,
         figura_reduccio_total,
         model_label,
         product_importance_details,
@@ -47,7 +48,7 @@ def _():
     from ca2_forecast.reporting import plt
 
     return (
-        arrays, date, diagnostic_selectors, figura_canvis_per_producte, figura_reduccio_total,
+        arrays, date, diagnostic_selectors, figura_canvis_per_producte, figura_importancia_total, figura_reduccio_total,
         mo, model_label, np, plt, product_importance_details, product_importance_figure,
         product_selectors, product_test_figure, rank_product_gains, read_results, root, show_model, table,
     )
@@ -238,27 +239,26 @@ def _(date, mo, plt, selected_model, test_rows, test_scores):
 
 
 @app.cell(hide_code=True)
-def _(importance_rows, mo, plt):
-    _top = sorted(importance_rows, key=lambda row: float(row["augment_mae"]), reverse=True)[:5]
-    _labels = dict(zip(
-        (f"weekday_{day}" for day in range(7)),
-        ("Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge"),
-    ))
-    _labels["same_weekday_mean_4_shift28"] = "Mitjana històrica del mateix dia"
-    _fig, _ax = plt.subplots(figsize=(8, 2.8), layout="constrained")
-    _ax.barh([_labels.get(row["variable"], row["variable"]) for row in _top],
-             [float(row["augment_mae"]) for row in _top], color="#26837d")
-    _ax.invert_yaxis()
-    _ax.set_xlabel("Augment del MAE del total (unitats/dia)")
+def _(figura_importancia_total, importance_rows, mo, results_manifest, selected_model):
+    _heading = "## Importància de les variables del model d’unitats totals · 3:20–4:00"
+    mo.stop(not importance_rows, mo.md(f"{_heading}\n\nEl mètode triat no té importàncies per permutació disponibles."))
+    _fig, _rows = figura_importancia_total(importance_rows)
+    _start, _end = results_manifest["importance_dates"]
+    _method = (
+        "Barregem una variable entre els dies de cada producte i tornem a sumar les previsions diàries."
+        if selected_model.endswith("boosting_setmanal") else
+        "Barregem una variable entre dies i tornem a calcular la previsió del total diari."
+    )
     mo.vstack([
-        mo.md("""
-        ## Diagnòstic del total · 3:20–4:00
+        mo.md(f"""
+        {_heading}
 
-        Barregem una variable entre dies de cada producte i mesurem quant puja
-        l’error del total. Els indicadors de dissabte i diumenge són els que més
-        fan pujar el MAE al bloc de validació analitzat.
+        **Model triat en validació:** `{selected_model}`.
+        {_method} Mesurem quant puja el MAE del total al darrer bloc de validació
+        ({_start} a {_end}). Les barres d’error mostren la desviació entre permutacions.
         """),
         _fig,
+        mo.accordion({"Importància per variable": mo.ui.table(_rows, selection=None, page_size=8)}),
     ])
     return
 
