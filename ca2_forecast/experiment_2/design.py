@@ -12,6 +12,7 @@ from .features import WeeklyPrices, block_origins, event_distances, sales_trend
 
 
 RECENT_VARIANT = "tendencia_recent"
+PRODUCT_DIRECT_VARIANTS = ("tendencia", "preus", "conjunt")
 RECENT_MEAN_WINDOWS = (7, 14, 28, 56)
 RECENT_FREQUENCY_WINDOWS = (14, 28, 56)
 RECENT_NAMES = [

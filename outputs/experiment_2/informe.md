@@ -14,24 +14,21 @@ Millor model supervisat de cada variant en els mateixos 12 blocs. Per al boostin
 | total | preus | boosting_setmanal | 406.840 | 347.144 | +59.696 |
 | total | tendencia_preus | boosting_setmanal | 406.840 | 344.065 | +62.775 |
 | total | conjunt | boosting_setmanal | 406.840 | 366.316 | +40.524 |
-| productes | esdeveniments | ridge_global | 1.073 | 1.073 | +0.000 |
 | productes | tendencia | ridge_global | 1.073 | 1.057 | +0.016 |
 | productes | preus | ridge_global | 1.073 | 1.076 | -0.003 |
-| productes | tendencia_preus | boosting_setmanal | 1.109 | 1.077 | +0.032 |
 | productes | conjunt | ridge_global | 1.073 | 1.059 | +0.014 |
 | productes | tendencia_recent | boosting_setmanal | 1.109 | 1.031 | +0.078 |
 
 Per al total, la validació selecciona **boosting_setmanal** (tendencia_preus). Per als productes, es tria el parell de variant i mètode amb el MAE mitjà més baix per a cadascun. Les dues referències setmanals també participen en la selecció.
+La comparació del total inclou les variants `esdeveniments` i `tendencia_preus`. Per producte comparem tendència, preus, conjunt, tendència recent i les referències.
 
 | Variant seleccionada | Productes |
 | --- | ---: |
-| tendencia_recent | 1333 |
-| referencia | 769 |
-| conjunt | 306 |
-| preus | 258 |
-| tendencia | 209 |
-| esdeveniments | 149 |
-| tendencia_preus | 25 |
+| tendencia_recent | 1354 |
+| referencia | 773 |
+| conjunt | 326 |
+| preus | 312 |
+| tendencia | 284 |
 
 ## Període final del 25 d’abril al 22 de maig de 2016
 
@@ -42,6 +39,6 @@ Aquest període ja s’havia examinat amb E1. Les seleccions es fixen amb la val
 | Model triat per al total (unitats/dia) | 415.481 | 385.553 |
 | Producte mitjà (unitats/producte/dia) | 1.159 | 1.127 |
 | WAPE diari per producte (%) | 74.43 | 72.41 |
-| Suma dels productes (unitats/dia) | 413.275 | 431.065 |
+| Suma dels productes (unitats/dia) | 413.275 | 431.318 |
 
 Les previsions del 23 de maig al 19 de juny de 2016 són a `previsio_total.csv` i `previsio_productes.csv`.

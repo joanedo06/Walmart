@@ -164,7 +164,7 @@ def _(mo, plt):
     la mediana històrica i el canvi percentual respecte de set dies abans. Això indica si el
     producte és més car o barat del que és habitual. Afegim indicadors quan falta el preu.
 
-    `tendencia_preus` combina tendència i preus.
+    `tendencia_preus` combina tendència i preus a la comparació del total.
     `tendencia_recent` combina tendència i activitat recent, i participa en la selecció per producte.
 
     **Informació disponible a l’inici del bloc.** Si el bloc comença el dia $c$, fins i tot
@@ -259,14 +259,17 @@ def _(cv_scores, mo, products_summary, test_scores):
         _model = _r["model"]
         if _model.endswith(" · boosting_setmanal"):
             _key = f"cv_mae_{_model}"
+            _product_mae = None
+            if _key in products_summary[0]:
+                _product_mae = round(sum(p[_key] for p in products_summary) / len(products_summary), 4)
             _rows.append({
                 "Variant": _model.split(" · ")[0],
                 "MAE total en validació": round(float(_r["mae_mean"]), 4),
-                "MAE mitjà per producte en validació": round(sum(p[_key] for p in products_summary) / len(products_summary), 4),
+                "MAE mitjà per producte en validació": _product_mae,
                 "MAE total al test": round(_test[_model], 2),
             })
     mo.vstack([
-        mo.md("### Quin grup de variables ajuda més el boosting setmanal?\n\nLes variants comparteixen les dates d’entrenament, els 12 blocs de validació i l’ajust per departament. El MAE del total compara les vendes diàries de tota la botiga. El MAE per producte dona el mateix pes a cada producte."),
+        mo.md("### Quin grup de variables ajuda més el boosting setmanal?\n\nLes variants comparteixen les dates d’entrenament, els 12 blocs de validació i l’ajust per departament. El MAE del total compara les vendes diàries de tota la botiga. El MAE per producte dona el mateix pes a cada producte. Els valors buits corresponen a variants que competeixen al total."),
         mo.ui.table(_rows, selection=None),
         mo.md(f"Les dues primeres variants, **{_rows[0]['Variant']}** i **{_rows[1]['Variant']}**, estan separades per **{_rows[1]['MAE total en validació'] - _rows[0]['MAE total en validació']:.4f} unitats/dia** de MAE del total en validació."),
     ])
@@ -423,7 +426,9 @@ def _(mo):
     La variant `tendencia_recent` resumeix les vendes just abans de començar el bloc, incloent-hi
     la freqüència i els dies des de l'última venda. Arrodoneix les previsions diàries mantenint
     el volum arrodonit de cada producte i setmana.
-    La parella de variant i model, o una de les dues referències, es tria per separat per a cada producte segons el MAE de validació.
+    Comparem les variants de tendència, preus i conjunt amb Ridge, Random Forest i boosting.
+    El boosting també prova `tendencia_recent`. Amb les dues referències setmanals, són 12 candidats.
+    Cada producte es queda amb el candidat amb menys MAE de validació.
     El període final és el mateix que hem vist al total: serveix per comparar nivells,
     però ja no és un període completament desconegut durant tot el desenvolupament.
     """)
@@ -606,7 +611,7 @@ def _(detail, mo, model_label):
 @app.cell(hide_code=True)
 def _(mo, product_levels):
     mo.vstack([
-        mo.md("### Productes individuals i suma de productes\n\nL'error absolut dels productes es calcula abans de sumar. L'error del total es calcula després de sumar i pot ser més petit perquè les sobreestimacions i les infraestimacions es compensen. Les variants mostrades de `boosting_setmanal` donen l’error a tots dos nivells. Les files `total_directe` corresponen als mètodes aplicats directament a la sèrie de la botiga. `seleccio_per_producte` combina el mètode triat en validació per a cada producte."),
+        mo.md("### Productes individuals i suma de productes\n\nL'error absolut dels productes es calcula abans de sumar. L'error del total es calcula després de sumar i pot ser més petit perquè les sobreestimacions i les infraestimacions es compensen. Les variants de `boosting_setmanal` que competeixen per producte donen l’error a tots dos nivells. Les files `total_suma` mostren el resultat agregat de variants que competeixen al total. Les files `total_directe` corresponen als mètodes aplicats directament a la sèrie de la botiga. `seleccio_per_producte` combina el mètode triat en validació per a cada producte."),
         mo.ui.table(product_levels, selection=None),
         mo.md("Resultats complets: `outputs/experiment_2/`. Les importàncies de les referències no estan definides; es mostren les dels models supervisats sense presentar-les com si expliquessin una referència que hagi guanyat."),
     ])

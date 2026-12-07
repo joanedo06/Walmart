@@ -9,7 +9,7 @@ from .. import HORIZON
 from ..modeling import rolling_origins
 from ..product_models import product_model
 from ..reporting import write_csv
-from .design import RECENT_VARIANT
+from .design import PRODUCT_DIRECT_VARIANTS, RECENT_VARIANT
 
 
 def adjust_weekdays(predictions, history, departments):
@@ -29,7 +29,7 @@ def adjust_weekdays(predictions, history, departments):
 
 
 WEEKLY_VARIANTS = ("esdeveniments", "tendencia", "preus", "conjunt", "tendencia_preus")
-PRODUCT_VARIANTS = (*WEEKLY_VARIANTS, RECENT_VARIANT)
+PRODUCT_VARIANTS = (*PRODUCT_DIRECT_VARIANTS, RECENT_VARIANT)
 
 
 def round_product_weeks(predictions):
@@ -53,7 +53,7 @@ def fit_weekly_model(design, cutoff, seed, variant):
     return product_model("boosting_global").fit(train.matrix(variant), labels)
 
 
-@lru_cache(maxsize=len(PRODUCT_VARIANTS))
+@lru_cache(maxsize=len(set(WEEKLY_VARIANTS + PRODUCT_VARIANTS)))
 def weekly_predictions(design, cutoff, seed, variant):
     model = fit_weekly_model(design, cutoff, seed, variant)
     future = design.product_future(cutoff, recent=variant == RECENT_VARIANT)

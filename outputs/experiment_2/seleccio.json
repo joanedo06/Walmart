@@ -97,7 +97,7 @@
       "boosting_setmanal"
     ],
     "FOODS_1_025": [
-      "tendencia_preus",
+      "tendencia",
       "boosting_setmanal"
     ],
     "FOODS_1_026": [
@@ -121,7 +121,7 @@
       "ridge_global"
     ],
     "FOODS_1_031": [
-      "esdeveniments",
+      "preus",
       "boosting_setmanal"
     ],
     "FOODS_1_032": [
@@ -181,8 +181,8 @@
       "ridge_global"
     ],
     "FOODS_1_046": [
-      "tendencia_preus",
-      "boosting_setmanal"
+      "tendencia",
+      "random_forest_global"
     ],
     "FOODS_1_047": [
       "conjunt",
@@ -241,7 +241,7 @@
       "ridge_global"
     ],
     "FOODS_1_061": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_1_062": [
@@ -349,8 +349,8 @@
       "boosting_setmanal"
     ],
     "FOODS_1_088": [
-      "tendencia_preus",
-      "boosting_setmanal"
+      "conjunt",
+      "ridge_global"
     ],
     "FOODS_1_089": [
       "tendencia",
@@ -445,7 +445,7 @@
       "boosting_setmanal"
     ],
     "FOODS_1_113": [
-      "esdeveniments",
+      "tendencia_recent",
       "boosting_setmanal"
     ],
     "FOODS_1_114": [
@@ -509,7 +509,7 @@
       "boosting_setmanal"
     ],
     "FOODS_1_129": [
-      "esdeveniments",
+      "tendencia_recent",
       "boosting_setmanal"
     ],
     "FOODS_1_130": [
@@ -561,7 +561,7 @@
       "ridge_global"
     ],
     "FOODS_1_142": [
-      "esdeveniments",
+      "tendencia_recent",
       "boosting_setmanal"
     ],
     "FOODS_1_143": [
@@ -589,11 +589,11 @@
       "ridge_global"
     ],
     "FOODS_1_149": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "FOODS_1_150": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_1_151": [
@@ -745,7 +745,7 @@
       "ridge_global"
     ],
     "FOODS_1_189": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_1_190": [
@@ -901,7 +901,7 @@
       "ridge_global"
     ],
     "FOODS_2_009": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_010": [
@@ -933,8 +933,8 @@
       "boosting_setmanal"
     ],
     "FOODS_2_017": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "FOODS_2_018": [
       "conjunt",
@@ -945,7 +945,7 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_2_020": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_021": [
@@ -953,11 +953,11 @@
       "ridge_global"
     ],
     "FOODS_2_022": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_2_023": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_024": [
@@ -1069,7 +1069,7 @@
       "ridge_global"
     ],
     "FOODS_2_051": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_2_052": [
@@ -1093,11 +1093,11 @@
       "boosting_setmanal"
     ],
     "FOODS_2_057": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_058": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_059": [
@@ -1113,7 +1113,7 @@
       "ridge_global"
     ],
     "FOODS_2_062": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_063": [
@@ -1129,8 +1129,8 @@
       "boosting_setmanal"
     ],
     "FOODS_2_066": [
-      "esdeveniments",
-      "ridge_global"
+      "referencia",
+      "mitjana_4_setmanes"
     ],
     "FOODS_2_067": [
       "referencia",
@@ -1201,7 +1201,7 @@
       "boosting_setmanal"
     ],
     "FOODS_2_084": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_2_085": [
@@ -1233,19 +1233,19 @@
       "ridge_global"
     ],
     "FOODS_2_092": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "FOODS_2_093": [
       "tendencia_recent",
       "boosting_setmanal"
     ],
     "FOODS_2_094": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_095": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_096": [
@@ -1261,7 +1261,7 @@
       "ridge_global"
     ],
     "FOODS_2_100": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_2_101": [
@@ -1305,7 +1305,7 @@
       "boosting_setmanal"
     ],
     "FOODS_2_111": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_112": [
@@ -1325,7 +1325,7 @@
       "boosting_setmanal"
     ],
     "FOODS_2_116": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_117": [
@@ -1349,7 +1349,7 @@
       "setmana_anterior"
     ],
     "FOODS_2_122": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_123": [
@@ -1361,8 +1361,8 @@
       "boosting_setmanal"
     ],
     "FOODS_2_125": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "FOODS_2_126": [
       "tendencia",
@@ -1381,11 +1381,11 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_2_130": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_131": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_2_132": [
@@ -1397,11 +1397,11 @@
       "ridge_global"
     ],
     "FOODS_2_134": [
-      "esdeveniments",
+      "tendencia_recent",
       "boosting_setmanal"
     ],
     "FOODS_2_135": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_136": [
@@ -1409,11 +1409,11 @@
       "setmana_anterior"
     ],
     "FOODS_2_137": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_138": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_139": [
@@ -1433,8 +1433,8 @@
       "boosting_setmanal"
     ],
     "FOODS_2_143": [
-      "esdeveniments",
-      "ridge_global"
+      "referencia",
+      "setmana_anterior"
     ],
     "FOODS_2_144": [
       "conjunt",
@@ -1489,7 +1489,7 @@
       "setmana_anterior"
     ],
     "FOODS_2_157": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_2_158": [
@@ -1497,11 +1497,11 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_2_159": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_160": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_161": [
@@ -1529,7 +1529,7 @@
       "ridge_global"
     ],
     "FOODS_2_167": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_168": [
@@ -1589,7 +1589,7 @@
       "ridge_global"
     ],
     "FOODS_2_182": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_2_183": [
@@ -1617,7 +1617,7 @@
       "boosting_setmanal"
     ],
     "FOODS_2_189": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_190": [
@@ -1713,7 +1713,7 @@
       "ridge_global"
     ],
     "FOODS_2_213": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_214": [
@@ -1793,8 +1793,8 @@
       "boosting_setmanal"
     ],
     "FOODS_2_233": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "FOODS_2_234": [
       "referencia",
@@ -1805,16 +1805,16 @@
       "ridge_global"
     ],
     "FOODS_2_236": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_237": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_238": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "FOODS_2_239": [
       "referencia",
@@ -1853,7 +1853,7 @@
       "ridge_global"
     ],
     "FOODS_2_248": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_2_249": [
@@ -1889,11 +1889,11 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_2_257": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_258": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_259": [
@@ -1913,15 +1913,15 @@
       "boosting_setmanal"
     ],
     "FOODS_2_263": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "FOODS_2_264": [
       "tendencia_recent",
       "boosting_setmanal"
     ],
     "FOODS_2_265": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_266": [
@@ -1933,7 +1933,7 @@
       "ridge_global"
     ],
     "FOODS_2_268": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_269": [
@@ -1949,7 +1949,7 @@
       "ridge_global"
     ],
     "FOODS_2_272": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_273": [
@@ -1989,7 +1989,7 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_2_282": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_283": [
@@ -2049,8 +2049,8 @@
       "boosting_setmanal"
     ],
     "FOODS_2_297": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "FOODS_2_298": [
       "referencia",
@@ -2109,7 +2109,7 @@
       "boosting_setmanal"
     ],
     "FOODS_2_312": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_313": [
@@ -2117,7 +2117,7 @@
       "boosting_setmanal"
     ],
     "FOODS_2_314": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_315": [
@@ -2145,7 +2145,7 @@
       "ridge_global"
     ],
     "FOODS_2_321": [
-      "esdeveniments",
+      "preus",
       "boosting_setmanal"
     ],
     "FOODS_2_322": [
@@ -2169,15 +2169,15 @@
       "boosting_setmanal"
     ],
     "FOODS_2_327": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_328": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_329": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_330": [
@@ -2189,7 +2189,7 @@
       "boosting_setmanal"
     ],
     "FOODS_2_332": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_333": [
@@ -2201,7 +2201,7 @@
       "ridge_global"
     ],
     "FOODS_2_335": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_336": [
@@ -2221,7 +2221,7 @@
       "ridge_global"
     ],
     "FOODS_2_340": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_341": [
@@ -2241,8 +2241,8 @@
       "boosting_setmanal"
     ],
     "FOODS_2_345": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "FOODS_2_346": [
       "tendencia_recent",
@@ -2257,7 +2257,7 @@
       "boosting_setmanal"
     ],
     "FOODS_2_349": [
-      "tendencia_preus",
+      "tendencia_recent",
       "boosting_setmanal"
     ],
     "FOODS_2_350": [
@@ -2273,15 +2273,15 @@
       "ridge_global"
     ],
     "FOODS_2_353": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_354": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_355": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_356": [
@@ -2329,7 +2329,7 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_2_367": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_2_368": [
@@ -2373,7 +2373,7 @@
       "ridge_global"
     ],
     "FOODS_2_378": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_379": [
@@ -2385,15 +2385,15 @@
       "boosting_setmanal"
     ],
     "FOODS_2_381": [
-      "esdeveniments",
-      "ridge_global"
+      "preus",
+      "boosting_setmanal"
     ],
     "FOODS_2_382": [
       "conjunt",
       "ridge_global"
     ],
     "FOODS_2_383": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_384": [
@@ -2425,19 +2425,19 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_2_391": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_2_392": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_393": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_394": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_2_395": [
@@ -2501,7 +2501,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_011": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_3_012": [
@@ -2585,7 +2585,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_032": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_3_033": [
@@ -2721,7 +2721,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_067": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_3_068": [
@@ -2729,7 +2729,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_069": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_3_070": [
@@ -2817,8 +2817,8 @@
       "setmana_anterior"
     ],
     "FOODS_3_091": [
-      "tendencia_preus",
-      "boosting_setmanal"
+      "conjunt",
+      "random_forest_global"
     ],
     "FOODS_3_092": [
       "conjunt",
@@ -2857,7 +2857,7 @@
       "ridge_global"
     ],
     "FOODS_3_101": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_3_102": [
@@ -2865,7 +2865,7 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_3_103": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_3_104": [
@@ -2873,7 +2873,7 @@
       "ridge_global"
     ],
     "FOODS_3_105": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_3_106": [
@@ -3025,7 +3025,7 @@
       "ridge_global"
     ],
     "FOODS_3_143": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_3_144": [
@@ -3165,7 +3165,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_178": [
-      "esdeveniments",
+      "tendencia",
       "boosting_setmanal"
     ],
     "FOODS_3_179": [
@@ -3221,7 +3221,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_192": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_3_193": [
@@ -3253,11 +3253,11 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_3_200": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_3_201": [
-      "esdeveniments",
+      "preus",
       "boosting_setmanal"
     ],
     "FOODS_3_202": [
@@ -3285,7 +3285,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_208": [
-      "tendencia_preus",
+      "tendencia",
       "boosting_setmanal"
     ],
     "FOODS_3_209": [
@@ -3325,7 +3325,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_218": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_3_219": [
@@ -3393,7 +3393,7 @@
       "ridge_global"
     ],
     "FOODS_3_235": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_3_236": [
@@ -3413,7 +3413,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_240": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_3_241": [
@@ -3533,7 +3533,7 @@
       "random_forest_global"
     ],
     "FOODS_3_270": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_3_271": [
@@ -3909,8 +3909,8 @@
       "boosting_setmanal"
     ],
     "FOODS_3_364": [
-      "esdeveniments",
-      "ridge_global"
+      "referencia",
+      "mitjana_4_setmanes"
     ],
     "FOODS_3_365": [
       "conjunt",
@@ -3961,7 +3961,7 @@
       "ridge_global"
     ],
     "FOODS_3_377": [
-      "tendencia_preus",
+      "tendencia",
       "boosting_setmanal"
     ],
     "FOODS_3_378": [
@@ -3969,7 +3969,7 @@
       "ridge_global"
     ],
     "FOODS_3_379": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "FOODS_3_380": [
@@ -4029,7 +4029,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_394": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_3_395": [
@@ -4049,8 +4049,8 @@
       "ridge_global"
     ],
     "FOODS_3_399": [
-      "esdeveniments",
-      "boosting_setmanal"
+      "preus",
+      "random_forest_global"
     ],
     "FOODS_3_400": [
       "tendencia_recent",
@@ -4105,7 +4105,7 @@
       "ridge_global"
     ],
     "FOODS_3_413": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_3_414": [
@@ -4233,7 +4233,7 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_3_445": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_3_446": [
@@ -4249,7 +4249,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_449": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_3_450": [
@@ -4273,7 +4273,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_455": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_3_456": [
@@ -4293,7 +4293,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_460": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_3_461": [
@@ -4301,7 +4301,7 @@
       "ridge_global"
     ],
     "FOODS_3_462": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_3_463": [
@@ -4725,7 +4725,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_568": [
-      "esdeveniments",
+      "tendencia",
       "boosting_setmanal"
     ],
     "FOODS_3_569": [
@@ -4921,7 +4921,7 @@
       "ridge_global"
     ],
     "FOODS_3_617": [
-      "esdeveniments",
+      "preus",
       "boosting_setmanal"
     ],
     "FOODS_3_618": [
@@ -5045,7 +5045,7 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_3_648": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_3_649": [
@@ -5145,7 +5145,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_673": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_3_674": [
@@ -5177,7 +5177,7 @@
       "setmana_anterior"
     ],
     "FOODS_3_681": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_3_682": [
@@ -5189,7 +5189,7 @@
       "ridge_global"
     ],
     "FOODS_3_684": [
-      "esdeveniments",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_3_685": [
@@ -5197,8 +5197,8 @@
       "ridge_global"
     ],
     "FOODS_3_686": [
-      "esdeveniments",
-      "ridge_global"
+      "conjunt",
+      "random_forest_global"
     ],
     "FOODS_3_687": [
       "tendencia_recent",
@@ -5369,7 +5369,7 @@
       "ridge_global"
     ],
     "FOODS_3_731": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "FOODS_3_732": [
@@ -5405,7 +5405,7 @@
       "boosting_setmanal"
     ],
     "FOODS_3_741": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_3_742": [
@@ -5429,8 +5429,8 @@
       "boosting_setmanal"
     ],
     "FOODS_3_747": [
-      "esdeveniments",
-      "random_forest_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "FOODS_3_748": [
       "tendencia_recent",
@@ -5653,7 +5653,7 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_3_803": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_3_804": [
@@ -5685,7 +5685,7 @@
       "mitjana_4_setmanes"
     ],
     "FOODS_3_811": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "FOODS_3_812": [
@@ -5709,7 +5709,7 @@
       "setmana_anterior"
     ],
     "FOODS_3_817": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "FOODS_3_818": [
@@ -5773,7 +5773,7 @@
       "boosting_setmanal"
     ],
     "HOBBIES_1_006": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOBBIES_1_007": [
@@ -5817,7 +5817,7 @@
       "boosting_setmanal"
     ],
     "HOBBIES_1_017": [
-      "esdeveniments",
+      "preus",
       "boosting_setmanal"
     ],
     "HOBBIES_1_018": [
@@ -5869,7 +5869,7 @@
       "boosting_setmanal"
     ],
     "HOBBIES_1_030": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "HOBBIES_1_031": [
@@ -6053,8 +6053,8 @@
       "ridge_global"
     ],
     "HOBBIES_1_078": [
-      "esdeveniments",
-      "random_forest_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "HOBBIES_1_079": [
       "tendencia_recent",
@@ -6085,7 +6085,7 @@
       "ridge_global"
     ],
     "HOBBIES_1_086": [
-      "tendencia_preus",
+      "tendencia",
       "boosting_setmanal"
     ],
     "HOBBIES_1_087": [
@@ -6209,7 +6209,7 @@
       "setmana_anterior"
     ],
     "HOBBIES_1_119": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOBBIES_1_120": [
@@ -6369,7 +6369,7 @@
       "boosting_setmanal"
     ],
     "HOBBIES_1_159": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "HOBBIES_1_160": [
@@ -6401,7 +6401,7 @@
       "setmana_anterior"
     ],
     "HOBBIES_1_167": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "HOBBIES_1_168": [
@@ -6485,8 +6485,8 @@
       "ridge_global"
     ],
     "HOBBIES_1_189": [
-      "esdeveniments",
-      "random_forest_global"
+      "preus",
+      "ridge_global"
     ],
     "HOBBIES_1_190": [
       "conjunt",
@@ -6533,7 +6533,7 @@
       "boosting_setmanal"
     ],
     "HOBBIES_1_202": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOBBIES_1_203": [
@@ -6657,7 +6657,7 @@
       "ridge_global"
     ],
     "HOBBIES_1_234": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "HOBBIES_1_235": [
@@ -6681,7 +6681,7 @@
       "ridge_global"
     ],
     "HOBBIES_1_240": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "HOBBIES_1_241": [
@@ -6845,8 +6845,8 @@
       "ridge_global"
     ],
     "HOBBIES_1_281": [
-      "esdeveniments",
-      "ridge_global"
+      "preus",
+      "boosting_setmanal"
     ],
     "HOBBIES_1_282": [
       "tendencia_recent",
@@ -6965,7 +6965,7 @@
       "ridge_global"
     ],
     "HOBBIES_1_312": [
-      "esdeveniments",
+      "tendencia_recent",
       "boosting_setmanal"
     ],
     "HOBBIES_1_313": [
@@ -6993,8 +6993,8 @@
       "mitjana_4_setmanes"
     ],
     "HOBBIES_1_319": [
-      "esdeveniments",
-      "boosting_setmanal"
+      "tendencia",
+      "ridge_global"
     ],
     "HOBBIES_1_320": [
       "tendencia_recent",
@@ -7317,7 +7317,7 @@
       "boosting_setmanal"
     ],
     "HOBBIES_1_400": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOBBIES_1_401": [
@@ -7593,7 +7593,7 @@
       "ridge_global"
     ],
     "HOBBIES_2_045": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOBBIES_2_046": [
@@ -7629,7 +7629,7 @@
       "boosting_setmanal"
     ],
     "HOBBIES_2_054": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOBBIES_2_055": [
@@ -7785,8 +7785,8 @@
       "ridge_global"
     ],
     "HOBBIES_2_093": [
-      "esdeveniments",
-      "ridge_global"
+      "referencia",
+      "mitjana_4_setmanes"
     ],
     "HOBBIES_2_094": [
       "conjunt",
@@ -7845,8 +7845,8 @@
       "setmana_anterior"
     ],
     "HOBBIES_2_108": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "HOBBIES_2_109": [
       "tendencia_recent",
@@ -7869,7 +7869,7 @@
       "setmana_anterior"
     ],
     "HOBBIES_2_114": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOBBIES_2_115": [
@@ -7909,7 +7909,7 @@
       "boosting_setmanal"
     ],
     "HOBBIES_2_124": [
-      "esdeveniments",
+      "preus",
       "boosting_setmanal"
     ],
     "HOBBIES_2_125": [
@@ -7985,7 +7985,7 @@
       "boosting_setmanal"
     ],
     "HOBBIES_2_143": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "HOBBIES_2_144": [
@@ -8009,7 +8009,7 @@
       "ridge_global"
     ],
     "HOBBIES_2_149": [
-      "esdeveniments",
+      "tendencia",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_001": [
@@ -8201,11 +8201,11 @@
       "mitjana_4_setmanes"
     ],
     "HOUSEHOLD_1_050": [
-      "esdeveniments",
+      "preus",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_051": [
-      "tendencia_preus",
+      "tendencia",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_052": [
@@ -8437,7 +8437,7 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_110": [
-      "esdeveniments",
+      "tendencia",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_112": [
@@ -8701,7 +8701,7 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_177": [
-      "esdeveniments",
+      "tendencia",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_178": [
@@ -8793,7 +8793,7 @@
       "mitjana_4_setmanes"
     ],
     "HOUSEHOLD_1_200": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_201": [
@@ -9105,7 +9105,7 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_280": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_281": [
@@ -9125,8 +9125,8 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_285": [
-      "esdeveniments",
-      "random_forest_global"
+      "preus",
+      "boosting_setmanal"
     ],
     "HOUSEHOLD_1_286": [
       "referencia",
@@ -9165,7 +9165,7 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_295": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "HOUSEHOLD_1_296": [
@@ -9225,7 +9225,7 @@
       "mitjana_4_setmanes"
     ],
     "HOUSEHOLD_1_310": [
-      "esdeveniments",
+      "tendencia_recent",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_311": [
@@ -9381,12 +9381,12 @@
       "ridge_global"
     ],
     "HOUSEHOLD_1_349": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "HOUSEHOLD_1_350": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia",
+      "boosting_setmanal"
     ],
     "HOUSEHOLD_1_351": [
       "tendencia_recent",
@@ -9457,12 +9457,12 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_369": [
-      "esdeveniments",
+      "preus",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_370": [
-      "esdeveniments",
-      "ridge_global"
+      "tendencia_recent",
+      "boosting_setmanal"
     ],
     "HOUSEHOLD_1_371": [
       "preus",
@@ -9537,7 +9537,7 @@
       "mitjana_4_setmanes"
     ],
     "HOUSEHOLD_1_389": [
-      "esdeveniments",
+      "tendencia",
       "random_forest_global"
     ],
     "HOUSEHOLD_1_390": [
@@ -9545,7 +9545,7 @@
       "ridge_global"
     ],
     "HOUSEHOLD_1_393": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "HOUSEHOLD_1_394": [
@@ -9765,7 +9765,7 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_448": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "HOUSEHOLD_1_449": [
@@ -9901,7 +9901,7 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_482": [
-      "esdeveniments",
+      "preus",
       "ridge_global"
     ],
     "HOUSEHOLD_1_483": [
@@ -10029,7 +10029,7 @@
       "mitjana_4_setmanes"
     ],
     "HOUSEHOLD_1_514": [
-      "esdeveniments",
+      "preus",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_515": [
@@ -10121,7 +10121,7 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_1_537": [
-      "esdeveniments",
+      "preus",
       "random_forest_global"
     ],
     "HOUSEHOLD_1_538": [
@@ -10545,7 +10545,7 @@
       "mitjana_4_setmanes"
     ],
     "HOUSEHOLD_2_102": [
-      "esdeveniments",
+      "preus",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_2_103": [
@@ -10577,8 +10577,8 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_2_110": [
-      "tendencia_preus",
-      "boosting_setmanal"
+      "conjunt",
+      "random_forest_global"
     ],
     "HOUSEHOLD_2_111": [
       "referencia",
@@ -10937,7 +10937,7 @@
       "boosting_setmanal"
     ],
     "HOUSEHOLD_2_201": [
-      "esdeveniments",
+      "tendencia_recent",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_2_202": [
@@ -10957,7 +10957,7 @@
       "mitjana_4_setmanes"
     ],
     "HOUSEHOLD_2_206": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOUSEHOLD_2_207": [
@@ -10993,7 +10993,7 @@
       "setmana_anterior"
     ],
     "HOUSEHOLD_2_215": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOUSEHOLD_2_216": [
@@ -11277,7 +11277,7 @@
       "setmana_anterior"
     ],
     "HOUSEHOLD_2_286": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOUSEHOLD_2_287": [
@@ -11761,7 +11761,7 @@
       "ridge_global"
     ],
     "HOUSEHOLD_2_407": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOUSEHOLD_2_408": [
@@ -12065,7 +12065,7 @@
       "setmana_anterior"
     ],
     "HOUSEHOLD_2_483": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_2_484": [
@@ -12101,7 +12101,7 @@
       "mitjana_4_setmanes"
     ],
     "HOUSEHOLD_2_492": [
-      "tendencia_preus",
+      "conjunt",
       "boosting_setmanal"
     ],
     "HOUSEHOLD_2_493": [
@@ -12117,7 +12117,7 @@
       "mitjana_4_setmanes"
     ],
     "HOUSEHOLD_2_496": [
-      "esdeveniments",
+      "tendencia",
       "ridge_global"
     ],
     "HOUSEHOLD_2_497": [

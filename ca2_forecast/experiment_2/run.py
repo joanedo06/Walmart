@@ -18,7 +18,7 @@ from ..modeling import CANDIDATES, baseline_predict, build_model, rolling_origin
 from ..product_models import LEARNED_MODELS, product_baselines, product_model
 from ..reporting import write_csv
 from .boosting_setmanal import PRODUCT_VARIANTS, WEEKLY_VARIANTS, run_weekday_boosting, weekly_predictions
-from .design import Design
+from .design import PRODUCT_DIRECT_VARIANTS, Design
 from .report import write_report
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,15 +34,17 @@ def predictions(design, scope, cutoff, seed, wanted=None):
         future = design.total_rows(np.arange(cutoff, cutoff + HORIZON), cutoff)
         labels = history[WARMUP:]
         models = {c.name: c for c in CANDIDATES if c.family not in ("baseline", "boosting")}
+        direct_variants = (*train.extras, "conjunt")
     else:
         baselines = product_baselines(design.sales[:, :cutoff])
         train, labels = design.product_sample(cutoff, seed)
         future = design.product_future(cutoff)
         models = [m for m in LEARNED_MODELS if m != "boosting_global"]
+        direct_variants = PRODUCT_DIRECT_VARIANTS
     for name, values in baselines.items():
         if wanted is None or ("referencia", name) in wanted:
             yield ("referencia", name), values
-    for variant in [*train.extras, "conjunt"]:
+    for variant in direct_variants:
         names = [name for name in models if wanted is None or (variant, name) in wanted]
         if not names:
             continue

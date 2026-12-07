@@ -10,7 +10,7 @@ from ca2_forecast.reporting import plt
 
 
 def show_model(name):
-    variant = name.removeprefix("total_directe:").split(" · ", 1)[0]
+    variant = name.removeprefix("total_directe:").removeprefix("total_suma:").split(" · ", 1)[0]
     return variant not in {"esdeveniments", "conjunt"}
 
 

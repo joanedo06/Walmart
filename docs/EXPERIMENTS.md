@@ -88,7 +88,7 @@ repetir una execució, indica una carpeta nova amb `--output-dir`.
 | features.py | Distàncies, tendència i preus històrics per producte. |
 | design.py | Afegeix cada grup de variables a les mateixes files d’E1. |
 | run.py | Entrena, valida, selecciona i prediu. |
-| boosting_setmanal.py | Entrena les cinc variants del boosting i ajusta les prediccions per departament i dia de la setmana. |
+| boosting_setmanal.py | Entrena les variants del boosting i ajusta les prediccions per departament i dia de la setmana. |
 | report.py | Escriu l’informe amb els resultats dels CSV. |
 
 - **Esdeveniments.** Dies des de l’esdeveniment anterior i fins al següent del calendari, comptant les dues columnes d’esdeveniments. Valen zero el mateix dia i −1 quan el calendari s’acaba sense cap esdeveniment en aquella direcció.
@@ -99,6 +99,8 @@ repetir una execució, indica una carpeta nova amb `--output-dir`.
 Cada fila d’entrenament pertany a un bloc històric de 28 dies alineat amb el bloc de previsió. Les variables noves de vendes i preus utilitzen l’històric anterior a aquell bloc. Ridge i Random Forest mantenen les 32 dates per producte d’E1. Les variants del boosting setmanal utilitzen les mateixes 96 dates per producte. Tots es comparen en els mateixos 12 blocs. La selecció minimitza el MAE mitjà de validació entre variants, models i referències, tant al total com individualment per als 3.049 productes. L’E1 guardat serveix de comparació.
 
 La variant `tendencia_recent` participa en la selecció per producte. Incorpora mitjanes recents, la freqüència de dies amb venda, els dies des de l’última venda i les vendes del mateix dia de la setmana. Cada valor es calcula amb l’històric disponible a l’inici del bloc. Després de l’ajust per departament, arrodoneix a unitats senceres. A cada setmana de previsió, assigna les unitats pendents als dies amb les fraccions més grans perquè la suma coincideixi amb el volum setmanal arrodonit de l’article.
+
+La selecció per producte compara **12 candidats**. Ridge, Random Forest i boosting proven les variants de tendència, preus i conjunt. També hi ha el boosting amb tendència recent i les dues referències. `esdeveniments` i `tendencia_preus` competeixen al total de la botiga. La variant conjunta de productes incorpora les distàncies a esdeveniments.
 
 Els resultats són a [outputs/experiment_2/informe.md](../outputs/experiment_2/informe.md).
 `comparacio_e1_e2.csv` compara cada variant amb el model corresponent d’E1. Per al boosting setmanal, la referència és el boosting d’E1 de cada nivell.

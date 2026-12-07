@@ -8,8 +8,6 @@ import numpy as np
 
 from .. import HORIZON
 from ..data import load_dataset
-from ..experiment_2.boosting_setmanal import PRODUCT_VARIANTS, WEEKLY_VARIANTS
-from ..experiment_2.design import RECENT_VARIANT
 from ..modeling import metrics, rolling_origins
 from ..notebook_results import rows
 from ..product_models import per_product_metrics
@@ -182,9 +180,11 @@ def product_report(experiment, folder, data, selected, total_scores, out, data_d
                 bundle[key + ":" + name] = array
             bundle["cv:" + name] = cv[name]
     for r in total_scores:
-        if r["model"].endswith(" · boosting_setmanal"):
+        weekly = r["model"].endswith(" · boosting_setmanal")
+        if weekly and r["model"] in test:
             continue  # La fila del model per productes ja inclou el seu total.
-        levels.append(dict(model="total_directe:" + r["model"], product_mae_mean=None,
+        prefix = "total_suma:" if weekly else "total_directe:"
+        levels.append(dict(model=prefix + r["model"], product_mae_mean=None,
                            product_wape_pct=None, store_mae=r["mae"], store_wape_pct=r["wape_pct"]))
     np.savez_compressed(out / "productes.npz", **bundle)
     write_csv(out / "nivells.csv", levels)
@@ -252,7 +252,10 @@ def add_feature_summary(out):
     lowest = np.full(len(summary), np.inf)
     for path in sorted((out / "importancies").glob("*.npz")):
         name = path.stem
-        scores = np.array([float(r["cv_mae_" + name]) for r in summary])
+        column = "cv_mae_" + name
+        if column not in summary[0]:
+            continue
+        scores = np.array([float(r[column]) for r in summary])
         take = scores < lowest
         with np.load(path, allow_pickle=False) as local:
             np.testing.assert_array_equal(local["items"], [r["item_id"] for r in summary])
@@ -297,12 +300,15 @@ def prepare(experiment, folder, data_dir, *, permutations=True):
     write_csv(out / "previsio.csv", forecast)
     product_report(experiment, folder, data, selected, total_scores, out, data_dir)
     if permutations:
-        variants = WEEKLY_VARIANTS
+        options = {}
         if experiment == 2:
             with np.load(out / "test_productes.npz") as test_products:
-                if f"{RECENT_VARIANT} · boosting_setmanal" in test_products.files:
-                    variants = PRODUCT_VARIANTS
-        write_importance(experiment, data, data_dir, out/"importancies", pair, weekly_variants=variants)
+                candidates = [key.split(" · ", 1) for key in test_products.files]
+            options["product_variants"] = tuple(dict.fromkeys(
+                variant for variant, name in candidates if name in ("ridge_global", "random_forest_global")
+            ))
+            options["weekly_variants"] = tuple(variant for variant, name in candidates if name == "boosting_setmanal")
+        write_importance(experiment, data, data_dir, out / "importancies", pair, **options)
     add_feature_summary(out)
     dates = [r["date"] for r in data.calendar]
     manifest = dict(quality=data.quality, folds=12, winner=winner, test_dates=dates[n:n+HORIZON],

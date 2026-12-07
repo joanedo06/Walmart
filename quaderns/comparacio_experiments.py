@@ -206,9 +206,8 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(comparison_scope, mo):
-    _groups = ["esdeveniments", "tendencia", "conjunt"]
-    if comparison_scope.value == "Productes":
-        _groups.insert(2, "preus")
+    _groups = (["tendencia", "preus", "conjunt"] if comparison_scope.value == "Productes"
+               else ["esdeveniments", "tendencia", "conjunt"])
     variant = mo.ui.dropdown(options=_groups, value="conjunt", label="Variant d’E2")
     mo.vstack([mo.md("### Mateix model amb tres conjunts de variables"), variant])
     return (variant,)

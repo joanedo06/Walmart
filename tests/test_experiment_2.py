@@ -3,15 +3,39 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
 import numpy as np
 
 from ca2_forecast.experiment_2.boosting_setmanal import adjust_weekdays, round_product_weeks
 from ca2_forecast.experiment_2.design import Design
 from ca2_forecast.experiment_2.features import WeeklyPrices, block_origins, event_distances, sales_trend
+from ca2_forecast.experiment_2.run import predictions
 
 
 class Experiment2Tests(unittest.TestCase):
+    def test_simplified_product_candidates_keep_total_variants(self):
+        cutoff = 420
+        sales = np.ones((2, cutoff + 28))
+        matrices = SimpleNamespace(extras={"esdeveniments": None, "tendencia": None, "preus": None},
+                                   matrix=Mock(return_value=np.zeros((56, 1))))
+        design = SimpleNamespace(sales=sales, total=sales.sum(axis=0),
+                                 product_sample=Mock(return_value=(matrices, np.ones(56))),
+                                 product_future=Mock(return_value=matrices),
+                                 total_rows=Mock(return_value=matrices))
+        regressor = Mock()
+        regressor.predict.return_value = np.ones(56)
+        with patch("ca2_forecast.experiment_2.run.product_model", return_value=regressor), \
+             patch("ca2_forecast.experiment_2.run.weekly_predictions", return_value=np.ones((2, 28))):
+            per_product = dict(predictions(design, "productes", cutoff, 42))
+            wanted = {("tendencia_preus", "boosting_setmanal"), ("esdeveniments", "boosting_setmanal")}
+            total = dict(predictions(design, "total", cutoff, 42, wanted=wanted))
+        self.assertEqual(len(per_product), 12)
+        self.assertEqual({variant for variant, _ in per_product},
+                         {"referencia", "tendencia", "preus", "conjunt", "tendencia_recent"})
+        self.assertEqual(set(total), wanted)
+        np.testing.assert_array_equal(total[("tendencia_preus", "boosting_setmanal")], np.full((1, 28), 2))
+
     def test_rounding_keeps_each_week_total_and_assigns_units_by_remainder(self):
         forecasts = np.array([[0.3, 0.8, 1.65, 0.25, 4.1, 0.45, 0.5], [0.0] * 7])
         forecasts = np.tile(forecasts, (1, 4))

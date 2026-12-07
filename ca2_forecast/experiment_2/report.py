@@ -49,6 +49,8 @@ def write_report(out, reference):
         "", f"Per al total, la validació selecciona **{model}** ({variant}). Per als productes, "
         "es tria el parell de variant i mètode amb el MAE mitjà més baix per a cadascun. "
         "Les dues referències setmanals també participen en la selecció.",
+        "La comparació del total inclou les variants `esdeveniments` i `tendencia_preus`. "
+        "Per producte comparem tendència, preus, conjunt, tendència recent i les referències.",
         "", "| Variant seleccionada | Productes |", "| --- | ---: |",
         *[f"| {name} | {count} |" for name, count in counts.most_common()],
         "", "## Període final del 25 d’abril al 22 de maig de 2016", "",
