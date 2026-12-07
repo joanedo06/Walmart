@@ -67,22 +67,40 @@ def product_importance_details(output_dir, item_ids, model, summaries_by_item, m
 
 
 def figura_importancia_total(importance_rows):
-    weekdays = ("Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte", "Diumenge")
-    labels = {f"weekday_{day}": name for day, name in enumerate(weekdays)}
-    labels["same_weekday_mean_4_shift28"] = "Mitjana històrica del mateix dia"
-    ranked = sorted(importance_rows, key=lambda row: float(row["augment_mae"]), reverse=True)
+    labels = {
+        "same_weekday_mean_4_shift28": "Mitjana dels retards de 28, 35, 42 i 49 dies",
+        "mean_28_shift28": "Mitjana mòbil de 28 dies (retard de 28 dies)",
+        "mean_56_shift28": "Mitjana mòbil de 56 dies (retard de 28 dies)",
+        "lag_28": "Vendes de fa 28 dies",
+        "lag_56": "Vendes de fa 56 dies",
+        "lag_364": "Vendes de fa 364 dies",
+        "lag_371": "Vendes de fa 371 dies",
+        "zero_fraction_56_shift28": "Proporció de dies sense venda (56 dies)",
+        "std_56_shift28": "Desviació de les vendes (56 dies)",
+        "canvi_mitjana_28_dies": "Canvi de la mitjana de vendes entre blocs de 28 dies",
+        "ultim_preu": "Darrer preu conegut",
+        "preu_relatiu": "Darrer preu respecte de la mediana històrica",
+        "canvi_setmanal_pct": "Canvi setmanal del preu (%)",
+        "preu_desconegut": "Indicador de preu desconegut",
+        "preu_previ_desconegut": "Indicador de preu anterior desconegut",
+    }
+    ranked = sorted(
+        (row for row in importance_rows if not row["variable"].startswith("weekday_")),
+        key=lambda row: float(row["augment_mae"]),
+        reverse=True,
+    )
     rows = [
         {"Variable": labels.get(row["variable"], row["variable"]),
          "Augment del MAE (unitats/dia)": round(float(row["augment_mae"]), 2),
          "Desviació entre permutacions": round(float(row["desviacio"]), 2)}
         for row in ranked
     ]
-    top = rows[:5]
-    effects = [float(row["augment_mae"]) for row in ranked[:5]]
-    deviations = [float(row["desviacio"]) for row in ranked[:5]]
+    top = ranked[:7]
+    effects = [float(row["augment_mae"]) for row in top]
+    deviations = [float(row["desviacio"]) for row in top]
     fig, ax = plt.subplots(figsize=(8, 2.8), layout="constrained")
-    bars = ax.barh([row["Variable"] for row in top], effects, xerr=deviations, capsize=3, color="#26837d")
-    ax.bar_label(bars, labels=[f"{effect:.1f}".replace(".", ",") for effect in effects], padding=4)
+    bars = ax.barh([row["Variable"] for row in rows[:len(top)]], effects, xerr=deviations, capsize=3, color="#26837d")
+    ax.bar_label(bars, labels=[f"{effect:.2f}".replace(".", ",") for effect in effects], padding=4)
     ax.margins(x=0.16)
     ax.invert_yaxis()
     ax.set_xlabel("Augment del MAE del total (unitats/dia)")

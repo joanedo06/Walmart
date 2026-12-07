@@ -249,13 +249,21 @@ def _(figura_importancia_total, importance_rows, mo, results_manifest, selected_
         if selected_model.endswith("boosting_setmanal") else
         "Barregem una variable entre dies i tornem a calcular la previsió del total diari."
     )
+    _note = (
+        "La tendència i el darrer preu conegut tenen un valor fix per article durant el bloc. "
+        "En permutar-los entre dies, l’augment del MAE és zero."
+        if selected_model == "tendencia_preus · boosting_setmanal" else ""
+    )
     mo.vstack([
         mo.md(f"""
         {_heading}
 
         **Model triat en validació:** `{selected_model}`.
         {_method} Mesurem quant puja el MAE del total al darrer bloc de validació
-        ({_start} a {_end}). Les barres d’error mostren la desviació entre permutacions.
+        ({_start} a {_end}). Mostrem les variables sense els indicadors del dia de la
+        setmana. Les barres d’error mostren la desviació entre permutacions.
+
+        {_note}
         """),
         _fig,
         mo.accordion({"Importància per variable": mo.ui.table(_rows, selection=None, page_size=8)}),
