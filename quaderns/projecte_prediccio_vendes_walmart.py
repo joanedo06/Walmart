@@ -34,6 +34,7 @@ def _():
     import numpy as np
     from ca2_forecast.analisi.experiment_2 import (
         figura_canvis_per_producte,
+        figura_importancia_historial,
         figura_importancia_total,
         figura_reduccio_total,
         rank_product_gains,
@@ -45,8 +46,9 @@ def _():
     from ca2_forecast.reporting import plt
 
     return (
-        Counter, arrays, date, figura_canvis_per_producte, figura_importancia_total, figura_reduccio_total,
-        mo, np, plt, product_test_figure, rank_product_gains, read_results, root, show_model, table,
+        Counter, arrays, date, figura_canvis_per_producte, figura_importancia_historial,
+        figura_importancia_total, figura_reduccio_total, mo, np, plt, product_test_figure,
+        rank_product_gains, read_results, root, show_model, table,
     )
 
 
@@ -128,22 +130,32 @@ def _(mo):
             les vendes per producte i dia.
             """)),
             mo.callout(mo.md("""
-            **Ajust per departament i dia**
+            **Ajust per departament i dia de la setmana**
 
             Per ajustar els dissabtes, comparem la mediana dels quatre dissabtes observats
             amb la dels quatre dissabtes previstos de cada departament. El quocient entre
             les dues medianes, passat per l’arrel quadrada, corregeix parcialment la previsió.
             """)),
             mo.callout(mo.md("""
-            **Arrodoniment setmanal**
+            **Previsió diària del total**
 
-            Amb `tendencia_recent`, repartim les unitats pendents entre els dies amb les
-            fraccions més grans. Així obtenim unitats senceres per dia i conservem el total
-            setmanal arrodonit de cada article.
+            Amb el boosting amb tendència i preus, sumem les previsions ajustades
+            dels 3.049 articles per obtenir el total de cada dia.
             """)),
         ], widths="equal", align="stretch"),
-        mo.md("Per obtenir la previsió diària de la botiga, sumem les previsions ajustades "
-              "de tots els articles."),
+        mo.md("""
+        **Arrodoniment de la variant de vendes recents**
+
+        | Una setmana d’un sol article | Dl | Dt | Dc | Dj | Dv | Ds | Dg | Total |
+        | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+        | Previsió ajustada | **1,7** | **0,6** | 1,3 | 1,2 | 0 | 0 | 0 | **4,8 → 5** |
+        | Part entera | 1 | 0 | 1 | 1 | 0 | 0 | 0 | **3** |
+        | Previsió final | **2** | **1** | 1 | 1 | 0 | 0 | 0 | **5** |
+
+        Arrodonim el total de la setmana a **5**. Les parts enteres sumen **3**,
+        així que falten **5 − 3 = 2 unitats**. N’afegim una a dilluns i una a dimarts
+        perquè tenen les fraccions més grans (0,7 i 0,6).
+        """),
     ])
     return
 
@@ -293,37 +305,36 @@ def _(arrays, mo, np, output_dir, summaries_by_item):
     _rows = []
     for _label, _model in _methods:
         if _model is None:
+            _cv_mae = [summaries_by_item[item]["cv_mae_selected"] for item in _test["items"]]
             _prediction = np.stack([_test[f"test:{name}"][i] for i, name in enumerate(_selected)])
-            _mase = np.array([_test[f"mase7:{name}"][i] for i, name in enumerate(_selected)])
         else:
+            _cv_mae = _test[f"cv:{_model}"]
             _prediction = _test[f"test:{_model}"]
-            _mase = _test[f"mase7:{_model}"]
         _error = _prediction - _actual
         _absolute = np.abs(_error)
-        _valid_mase = _mase[np.isfinite(_mase)]
         _rows.append({
             "Mètode": _label,
-            "MAE": round(float(_absolute.mean()), 3),
-            "RMSE": round(float(np.sqrt(np.square(_error).mean())), 3),
-            "WAPE (%)": round(100 * float(_absolute.sum()) / _volume, 2) if _volume else None,
-            "MASE7 mitjà": round(float(_valid_mase.mean()), 3) if _valid_mase.size else None,
-            "Biaix": round(float(_error.mean()), 3),
+            "MAE validació": round(float(np.mean(_cv_mae)), 3),
+            "MAE test": round(float(_absolute.mean()), 3),
+            "RMSE test": round(float(np.sqrt(np.square(_error).mean())), 3),
+            "WAPE test (%)": round(100 * float(_absolute.sum()) / _volume, 2) if _volume else None,
+            "Biaix test": round(float(_error.mean()), 3),
         })
     mo.vstack([
         mo.md("""
         ## Resultats i selecció per producte · 4:26–5:13
 
-        Comparem 12 candidats per article i triem el que obté menys MAE de validació. La taula compara
-        la selecció per article, el boosting amb tendència recent i les dues referències
-        setmanals en els 28 dies del test dels 3.049 productes. La variant de tendència
-        recent aprofita el ritme recent de vendes i els dies des de l’última venda.
+        Comparem 12 candidats i triem el que obté menys MAE als 12 blocs de validació
+        per a cada article. La taula mostra el MAE dels blocs que fem servir per decidir
+        i els resultats dels 28 dies del test dels 3.049 productes.
         """),
         mo.ui.table(_rows, selection=None),
         mo.md("""
+        Al test, el boosting amb tendència recent té menys MAE i WAPE i la tria per article
+        té menys RMSE. Tots dos mètodes milloren les dues referències en aquestes tres mètriques.
+
         El MAE, l’RMSE i el biaix s’expressen en unitats per producte i dia. El WAPE
-        divideix la suma dels errors absoluts per les vendes totals. El MASE7 compara
-        l’error amb la variació habitual respecte del mateix dia de la setmana anterior
-        i es fa la mitjana dels productes amb escala definida. Un biaix negatiu indica
+        divideix la suma dels errors absoluts per les vendes totals. Un biaix negatiu indica
         que la previsió queda per sota de les vendes observades de mitjana.
         """),
     ])
@@ -380,8 +391,7 @@ def _(
             "Vendes al test": int(_test["actual"][_i].sum()),
             "MAE validació": round(_summary["cv_mae_selected"], 2),
         }
-        for _label, _metric in (("MAE test", "mae"), ("RMSE", "rmse"), ("WAPE (%)", "wape_pct"),
-                                ("MASE7", "mase7"), ("Biaix", "bias")):
+        for _label, _metric in (("MAE test", "mae"), ("RMSE", "rmse"), ("WAPE (%)", "wape_pct"), ("Biaix", "bias")):
             _value = float(_test[f"{_metric}:{_selected}"][_i])
             _row[_label] = round(_value, 2) if _isfinite(_value) else None
         _rows.append(_row)
@@ -395,7 +405,7 @@ def _(
         })
     mo.vstack([
         mo.md("""
-        ### Dos productes amb volums de venda diferents · 5:13–6:00
+        ### Dos productes amb volums de venda diferents · 5:13–5:46
 
         Comparem un article amb poques vendes amb un que en té moltes més. Per a cada
         article mostrem els errors del model triat en validació. Amb poques vendes,
@@ -404,7 +414,26 @@ def _(
         mo.ui.table(_rows, selection=None),
         mo.md("Les gràfiques comparen les vendes reals amb el boosting i la mitjana de quatre setmanes."),
         product_test_figure(_details, _model),
-        mo.md("La importància per article es pot consultar al [quadern d’anàlisi](https://github.com/joanedo06/Walmart/blob/375cf534ee9917ce4e50979dc2e9c54ff97b2e46/quaderns/analisi_experiment_2.py#L500)."),
+    ])
+    return
+
+
+@app.cell(hide_code=True)
+def _(figura_importancia_historial, mo, output_dir, results_manifest):
+    _model = "tendencia_recent · boosting_setmanal"
+    _items = ("FOODS_3_389", "FOODS_3_723")
+    _start, _end = results_manifest["importance_dates"]
+    mo.vstack([
+        mo.md(f"""
+        ### Importància de les variables en dos productes · 5:46–6:10
+
+        Mateix boosting amb vendes recents i mateixa escala als dos gràfics.
+        Mostrem les quatre variables de l’històric de vendes amb més augment mitjà
+        del MAE per article, després de tres permutacions en el bloc del {_start} al {_end}.
+        Si prediem un dissabte, els quatre últims dies equivalents són els quatre
+        dissabtes anteriors a l’inici del bloc.
+        """),
+        figura_importancia_historial(output_dir, _model, _items),
     ])
     return
 
@@ -424,22 +453,30 @@ def _(figura_canvis_per_producte, figura_reduccio_total, mo, output_dir, rank_pr
     _product_gain = f"{sum(float(row['reduccio_eur']) for row in _products):,.2f}".translate(
         str.maketrans(",.", ".,")
     )
-    _product_figure, _ = figura_canvis_per_producte(rank_product_gains(_products), _test_days)
+    _product_figure, _changes = figura_canvis_per_producte(
+        rank_product_gains(_products), _test_days, horitzontal=True
+    )
+    _ties = f"{int((_changes == 0).sum()):,}".replace(",", ".")
     mo.vstack([
         mo.md(f"""
-        ## Reducció de l’error valorada al preu de venda · 6:00–6:50
-
-        - **Total de la botiga · {_validation_days} dies de validació.** Reducció de **{_store_gain} €** amb un preu mitjà ponderat per unitats venudes.
-        - **Selecció per article · {_test_days} dies del test.** Reducció de **{_product_gain} €** valorant l’error de cada article i dia al seu preu.
+        ## Reducció de l’error valorada al preu de venda · 6:10–6:52
 
         Les dues xifres comparen amb repetir l’última setmana i apliquen el canvi
-        d’**1 € = 1,1219 USD** (BCE, 20 de maig de 2016). Un càlcul d’estalvi
-        requeriria marges, costos i decisions d’estoc.
+        d’**1 € = 1,1219 USD** (BCE, 20 de maig de 2016).
+
+        ### Total de la botiga · {_validation_days} dies de validació
+
+        **{_store_gain} € menys d’error** amb un preu mitjà ponderat per les unitats venudes.
         """),
-        mo.accordion({
-            "Detall de la validació del total": figura_reduccio_total(_validation, _validation_days),
-            "Distribució del resultat per article": _product_figure,
-        }),
+        figura_reduccio_total(_validation, _validation_days, presentacio=True),
+        mo.md(f"""
+        ### Selecció per article · {_test_days} dies del test
+
+        **{_product_gain} € menys d’error** valorant cada article i dia al seu preu.
+        L’histograma mostra els productes que milloren o empitjoren i deixa a banda els {_ties} empats.
+        Per estimar l’estalvi real caldrien marges, costos i decisions d’estoc.
+        """),
+        _product_figure,
     ])
     return
 
@@ -455,7 +492,7 @@ def _(arrays, cv_scores, mo, np, output_dir, selected_model, summaries_by_item):
     _product_reference_text = f"{_product_reference:.2f}".replace(".", ",")
     _product_mae_text = f"{_product_mae:.2f}".replace(".", ",")
     mo.md(f"""
-    ## Conclusió · 6:50–7:25
+    ## Conclusió · 6:52–7:25
 
     En validació, el boosting amb tendència i preus baixa de **{_reference:.0f} a {_chosen:.0f} unitats d’error al dia**
     respecte de repetir l’última setmana. Al test, la tria per article baixa de

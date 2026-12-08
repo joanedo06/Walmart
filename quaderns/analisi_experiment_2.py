@@ -194,7 +194,7 @@ def _(mo, results_manifest):
 
     Seleccionem la parella de variant i model pel **MAE mitjà en validació**, en unitats/dia. RMSE penalitza
     més els errors grans; WAPE expressa l'error absolut com a percentatge del
-    volum observat. MASE7 utilitza una escala setmanal calculada amb l'entrenament.
+    volum observat.
     No usem una divisió aleatòria ni escollim segons el test.
     """)
     return
@@ -245,7 +245,8 @@ def _(cv_scores, mo, plt, selected_model):
     _ax.set_xlabel("Error absolut mitjà (unitats/dia)")
     mo.vstack([
         mo.md(f"## 6. Resultats de validació\n\n**{selected_model}** obté el MAE més baix. Cada barra mostra el MAE del total diari i la desviació entre els 12 blocs."),
-        mo.ui.table(cv_scores, selection=None),
+        mo.ui.table([{key: value for key, value in row.items() if key != "mase7_mean"}
+                     for row in cv_scores], selection=None),
         _fig,
     ])
     return
@@ -316,7 +317,8 @@ def _(date, mo, plt, test_model, test_rows, test_scores):
     _ax.set(ylabel="Unitats venudes", title="28 dies predits a partir del mateix origen")
     _ax.legend()
     _fig.autofmt_xdate()
-    mo.vstack([_fig, mo.ui.table(test_scores, selection=None)])
+    _table = [{key: value for key, value in row.items() if key != "mase7"} for row in test_scores]
+    mo.vstack([_fig, mo.ui.table(_table, selection=None)])
     return
 
 
@@ -537,13 +539,13 @@ def _(detail, mo, model_label, show_model):
     _cv = {r["model"]: r["mae"] for r in detail["cv_metrics"]}
     _rows = [{"Model": r["model"], "Triat en validació": r["model"] == _summary["selected_model"],
               "MAE validació": _cv[r["model"]], "MAE test": r["mae"],
-              "RMSE test": r["rmse"], "WAPE test (%)": r["wape_pct"], "MASE7 test": r["mase7"],
+              "RMSE test": r["rmse"], "WAPE test (%)": r["wape_pct"],
               "Biaix test": r["bias"]}
              for r in detail["test_metrics"] if show_model(r["model"])]
     mo.vstack([
         mo.md(f"### Errors de {_summary['item_id']} · {_summary['category']}\n\n"
               f"Model triat als 12 blocs de validació: **{model_label(_summary['selected_model'])}**. "
-              "Les columnes de test mostren l’error als 28 dies finals. El WAPE queda sense definir si no hi ha vendes durant el test. El MASE7 queda sense definir si l’escala setmanal és zero."),
+              "Les columnes de test mostren l’error als 28 dies finals. El WAPE queda sense definir si no hi ha vendes durant el test."),
         mo.ui.table(_rows, selection=None),
     ])
     return

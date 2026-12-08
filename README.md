@@ -7,7 +7,7 @@ Els experiments tenen una entrada a `scripts/`: `scripts/experiment_0.py`, `scri
 
 ## Obrir la pràctica
 
-La [presentació de 14 diapositives](Presentacio_Walmart_Grafiques_Quadern.pdf) i el [guió oral amb les preguntes](Guio_i_preguntes_Walmart_CA2.pdf) es poden descarregar en PDF.
+La [presentació de 16 diapositives](Presentacio_Walmart_Grafiques_Quadern.pdf) i el [guió oral amb les preguntes](Guio_i_preguntes_Walmart_CA2.pdf) es poden descarregar en PDF.
 
 | Quadern Marimo | Què hi pots consultar |
 | --- | --- |
