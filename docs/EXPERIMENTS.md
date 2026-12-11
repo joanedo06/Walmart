@@ -107,6 +107,17 @@ Els resultats són a [outputs/experiment_2/informe.md](../outputs/experiment_2/i
 `seleccio.json` recull les decisions preses abans del test. Els CSV de test inclouen
 els valors observats i els CSV de previsió cobreixen els 28 dies posteriors.
 
+### Prova addicional de preus per producte
+
+Comparem el boosting amb tendència i vendes recents amb una variant que hi afegeix les variables de preu d’E2. Reentrenem totes dues amb les mateixes 96 dates per article, la mateixa configuració i el mateix ajust i arrodoniment setmanals. El preu de cada article es manté al darrer valor conegut a l’inici de cada bloc.
+
+| Variant | MAE en els 12 blocs de validació | MAE al test final de 28 dies |
+| --- | ---: | ---: |
+| Tendència i vendes recents | 1,0311 | 1,1143 |
+| Tendència, vendes recents i preus | 1,0324 | 1,1178 |
+
+El MAE s’expressa en unitats per article i dia. Afegir els preus millora 5 dels 12 blocs i, en la mitjana de validació per article, millora 1.378 articles, empitjora 1.418 i empata en 253. Amb un sol model per als 3.049 articles, tendència i vendes recents obté un MAE lleugerament més baix de mitjana tant en validació com al test.
+
 ### Boosting per reduir l’error del total diari
 
 El boosting de l’experiment 2 prediu les vendes de cada producte i les suma per dia. El criteri de comparació és el MAE d’aquesta suma, en unitats per dia de botiga. Les variants esdeveniments, tendència, preus, tendència amb preus i conjunt comparteixen els retards d’E2, inclòs `lag_371`. La comparació de 32 i 96 dates de la taula següent correspon a la variant amb preus. Augmenta la mostra de 32 a 96 dates per producte. Després ajusta les previsions amb les vendes recents de cada departament.
