@@ -95,9 +95,9 @@ def _(mo):
             **Històric de vendes**
 
             **Dades originals.** `sales_train_validation.csv` i `sales_train_evaluation.csv`
-            donen una fila per article i botiga, amb identificadors de producte, departament,
-            categoria, botiga i estat. Cada columna `d_1`, `d_2`, etc. indica les unitats venudes
-            aquell dia. Treballem amb els 3.049 articles de la botiga `CA_2`.
+            donen una fila per article un cop filtrats, amb identificadors de producte, departament,
+            categoria i estat. Cada columna `d_1`, `d_2`, etc. indica les unitats venudes
+            aquell dia. Treballem amb els 3.049 articles de `CA_2`.
 
             **Variables de predicció**
 
@@ -109,8 +109,8 @@ def _(mo):
             mo.callout(mo.md("""
             **Preu i dades del producte**
 
-            **Dades originals.** `sell_prices.csv` dona el preu de venda en dòlars per
-            article, botiga i setmana comercial. El departament prové del fitxer de vendes.
+            **Dades originals.** Per a `CA_2`, `sell_prices.csv` dona el preu de venda en
+            dòlars per article i setmana comercial. El departament prové del fitxer de vendes.
 
             **Variables de predicció**
 
