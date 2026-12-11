@@ -9,7 +9,7 @@ def _(mo):
     mo.md(r"""
     # Projecte de predicció de vendes de Walmart
 
-    **Presentació · 7 min 25 s**
+    **Presentació · 7 min 14 s**
 
     Podem predir les vendes dels pròxims **28 dies** millor que si repetim
     l’última setmana? Ho comprovem per al total de Walmart CA_2 i per als seus
@@ -42,12 +42,13 @@ def _():
         show_model,
     )
     from ca2_forecast.analisi.lectura import arrays, table
+    from ca2_forecast.product_models import product_model
     from ca2_forecast.product_reporting import product_test_figure
     from ca2_forecast.reporting import plt
 
     return (
         Counter, arrays, date, figura_canvis_per_producte, figura_importancia_historial,
-        figura_importancia_total, figura_reduccio_total, mo, np, plt, product_test_figure,
+        figura_importancia_total, figura_reduccio_total, mo, np, plt, product_model, product_test_figure,
         rank_product_gains, read_results, root, show_model, table,
     )
 
@@ -57,9 +58,9 @@ def _(mo, read_results, root):
     output_dir = root / "outputs/experiment_2/analisi"
     mo.stop(not (output_dir / "manifest.json").is_file(),
             mo.md("Genera els resultats des del quadern **Anàlisi de les prediccions**, a la secció **1. Reproducció**."))
-    results_manifest, cv_scores, test_scores, test_rows, forecast_rows, importance_rows = read_results(output_dir)
+    results_manifest, cv_scores, test_scores, test_rows, _, importance_rows = read_results(output_dir)
     selected_model = results_manifest["winner"]
-    return cv_scores, forecast_rows, importance_rows, output_dir, results_manifest, selected_model, test_rows, test_scores
+    return cv_scores, importance_rows, output_dir, results_manifest, selected_model, test_rows, test_scores
 
 
 @app.cell
@@ -161,6 +162,38 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
+def _(mo, product_model):
+    _params = product_model("boosting_global").get_params()
+    _depth = _params["max_depth"]
+    _depth_text = "Sense límit explícit" if _depth is None else f"Màxim de {_depth} divisions per camí"
+    _rate = str(_params["learning_rate"]).replace(".", ",")
+    _early = "Desactivat" if _params["early_stopping"] is False else "Activat"
+    mo.vstack([
+        mo.md("### Paràmetres del gradient boosting · 1:45–2:17"),
+        mo.hstack([
+            mo.callout(mo.md(f"""
+            **Profunditat · {_depth_text}**
+
+            La profunditat compta les divisions de l’arrel fins a una fulla.
+            Limitem la mida de cada arbre a **{_params['max_leaf_nodes']} fulles**.
+            """)),
+            mo.callout(mo.md(f"""
+            **Learning rate · {_rate}**
+
+            És el pes de la correcció que aporta cada arbre nou a la previsió.
+            """)),
+            mo.callout(mo.md(f"""
+            **Early stopping · {_early}**
+
+            El límit d’entrenament és de **{_params['max_iter']} iteracions**.
+            Amb l’aturada desactivada, completem totes les iteracions.
+            """)),
+        ], widths="equal", align="stretch"),
+    ])
+    return
+
+
+@app.cell(hide_code=True)
 def _(cv_scores, mo, plt, results_manifest, selected_model):
     _folds = results_manifest["folds"]
     _days = len(results_manifest["test_dates"])
@@ -196,7 +229,7 @@ def _(cv_scores, mo, plt, results_manifest, selected_model):
     _ax.set(title="Millor resultat de validació de cada família", xlabel="MAE del total (unitats/dia)")
     mo.vstack([
         mo.md(f"""
-        ## Validació temporal i comparació de models · 1:45–2:28
+        ## Validació temporal i comparació de models · 2:17–3:00
 
         **Històric disponible → {_folds} blocs de validació de {_days} dies → test final de {_days} dies**
 
@@ -229,7 +262,7 @@ def _(date, mo, plt, selected_model, test_rows, test_scores):
     _fig.autofmt_xdate()
     mo.vstack([
         mo.md(f"""
-        ## Test final del gradient boosting · 2:28–3:08
+        ## Test final del gradient boosting · 3:00–3:40
 
         El boosting amb tendència i preus guanya en validació. Sumem les previsions
         dels articles d’aquesta variant per obtenir el total. Al test, el model
@@ -244,18 +277,12 @@ def _(date, mo, plt, selected_model, test_rows, test_scores):
 
 @app.cell(hide_code=True)
 def _(figura_importancia_total, importance_rows, mo, results_manifest, selected_model):
-    _heading = "## Importància de les variables del model d’unitats totals · 3:08–4:03"
+    _heading = "## Importància de les variables del model d’unitats totals · 3:40–4:05"
     mo.stop(not importance_rows, mo.md(f"{_heading}\n\nEl mètode triat no té importàncies per permutació disponibles."))
     _fig, _rows = figura_importancia_total(importance_rows)
     _start, _end = results_manifest["importance_dates"]
-    _method = (
-        "Barregem una variable entre els dies de cada producte i tornem a sumar les previsions diàries."
-        if selected_model.endswith("boosting_setmanal") else
-        "Barregem una variable entre dies i tornem a calcular la previsió del total diari."
-    )
     _note = (
-        "La tendència i el darrer preu conegut tenen un valor fix per article durant el bloc. "
-        "En permutar-los entre dies, l’augment del MAE és zero."
+        "La tendència i el darrer preu conegut mantenen un valor fix per article durant el bloc."
         if selected_model == "tendencia_preus · boosting_setmanal" else ""
     )
     mo.vstack([
@@ -263,7 +290,7 @@ def _(figura_importancia_total, importance_rows, mo, results_manifest, selected_
         {_heading}
 
         **Model triat en validació:** `{selected_model}`.
-        {_method} Mesurem quant puja el MAE del total al darrer bloc de validació
+        El gràfic mostra l’augment del MAE del total al darrer bloc de validació
         ({_start} a {_end}). Mostrem les variables sense els indicadors del dia de la
         setmana. Les barres d’error mostren la desviació entre permutacions.
 
@@ -271,21 +298,6 @@ def _(figura_importancia_total, importance_rows, mo, results_manifest, selected_
         """),
         _fig,
         mo.accordion({"Importància per variable": mo.ui.table(_rows, selection=None, page_size=8)}),
-    ])
-    return
-
-
-@app.cell(hide_code=True)
-def _(forecast_rows, mo, output_dir):
-    mo.vstack([
-        mo.md(f"""
-        ## Previsió dels 28 dies següents · 4:03–4:26
-
-        Reentrenem el model triat amb tot l’històric observat. La previsió cobreix del
-        **{forecast_rows[0]['date']}** al **{forecast_rows[-1]['date']}**.
-        En aquest període només disposem de les previsions.
-        """),
-        mo.image(src=output_dir / "figures/04_previsio.png"),
     ])
     return
 
@@ -322,7 +334,7 @@ def _(arrays, mo, np, output_dir, summaries_by_item):
         })
     mo.vstack([
         mo.md("""
-        ## Resultats i selecció per producte · 4:26–5:13
+        ## Resultats i selecció per producte · 4:05–4:25
 
         Comparem 12 candidats i triem el que obté menys MAE als 12 blocs de validació
         per a cada article. La taula mostra el MAE dels blocs que fem servir per decidir
@@ -337,6 +349,49 @@ def _(arrays, mo, np, output_dir, summaries_by_item):
         divideix la suma dels errors absoluts per les vendes totals. Un biaix negatiu indica
         que la previsió queda per sota de les vendes observades de mitjana.
         """),
+    ])
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack([
+        mo.md("### Variants de la previsió per producte · 4:25–4:51\n\n"
+              "Amb exemples il·lustratius, veiem què afegeix cada variant a la base comuna."),
+        mo.hstack([
+            mo.callout(mo.md("""
+            **Tendència**
+
+            28 dies anteriors **2 unitats/dia** → últims 28 dies **4 unitats/dia**
+
+            La tendència és **+2 unitats/dia**.
+            """)),
+            mo.callout(mo.md("""
+            **Preus**
+
+            Mediana històrica **3,00 USD** → últim preu conegut **2,40 USD**
+
+            L’últim preu és un **20% més baix** que la mediana.
+            """)),
+        ], widths="equal", align="stretch"),
+        mo.hstack([
+            mo.callout(mo.md("""
+            **Conjunt**
+
+            Tendència **+2 unitats/dia** + l’últim preu conegut **2,40 USD** + el calendari
+
+            Al dia que volem predir, **falten 3 dies** per al festiu.
+            """)),
+            mo.callout(mo.md("""
+            **Tendència i vendes recents**
+
+            Últims 14 dies · `● ● ● ○ ● ● ● ● ○ ● ○ ● ○ ○`
+
+            Ha venut en **9 de 14 dies**. Fa **2 dies** de l’última venda.
+            """)),
+        ], widths="equal", align="stretch"),
+        mo.md("**Referències setmanals.** Si els quatre últims dilluns hem venut 1, 2, 3 i 6 unitats, "
+              "repetir l’última setmana prediu **6 unitats** i la mitjana de quatre setmanes en prediu **3**."),
     ])
     return
 
@@ -357,7 +412,7 @@ def _(Counter, mo, summaries_by_item):
         for label, key, description in _variants
     ]
     mo.vstack([
-        mo.md("### Quines variants guanyen per producte?\n\n"
+        mo.md("### Quines variants guanyen per producte? · 4:51–5:02\n\n"
               "Cada article es queda amb el candidat amb el MAE mitjà més baix "
               "als 12 blocs de validació."),
         mo.ui.table(_rows, selection=None),
@@ -405,7 +460,7 @@ def _(
         })
     mo.vstack([
         mo.md("""
-        ### Dos productes amb volums de venda diferents · 5:13–5:46
+        ### Dos productes amb volums de venda diferents · 5:02–5:35
 
         Comparem un article amb poques vendes amb un que en té moltes més. Per a cada
         article mostrem els errors del model triat en validació. Amb poques vendes,
@@ -425,11 +480,11 @@ def _(figura_importancia_historial, mo, output_dir, results_manifest):
     _start, _end = results_manifest["importance_dates"]
     mo.vstack([
         mo.md(f"""
-        ### Importància de les variables en dos productes · 5:46–6:10
+        ### Importància de les variables en dos productes · 5:35–5:59
 
         Mateix boosting amb vendes recents i mateixa escala als dos gràfics.
         Mostrem les quatre variables de l’històric de vendes amb més augment mitjà
-        del MAE per article, després de tres permutacions en el bloc del {_start} al {_end}.
+        del MAE per article en el bloc del {_start} al {_end}.
         Si prediem un dissabte, els quatre últims dies equivalents són els quatre
         dissabtes anteriors a l’inici del bloc.
         """),
@@ -459,7 +514,7 @@ def _(figura_canvis_per_producte, figura_reduccio_total, mo, output_dir, rank_pr
     _ties = f"{int((_changes == 0).sum()):,}".replace(",", ".")
     mo.vstack([
         mo.md(f"""
-        ## Reducció de l’error valorada al preu de venda · 6:10–6:52
+        ## Reducció de l’error valorada al preu de venda · 5:59–6:41
 
         Les dues xifres comparen amb repetir l’última setmana i apliquen el canvi
         d’**1 € = 1,1219 USD** (BCE, 20 de maig de 2016).
@@ -492,7 +547,7 @@ def _(arrays, cv_scores, mo, np, output_dir, selected_model, summaries_by_item):
     _product_reference_text = f"{_product_reference:.2f}".replace(".", ",")
     _product_mae_text = f"{_product_mae:.2f}".replace(".", ",")
     mo.md(f"""
-    ## Conclusió · 6:52–7:25
+    ## Conclusió · 6:41–7:14
 
     En validació, el boosting amb tendència i preus baixa de **{_reference:.0f} a {_chosen:.0f} unitats d’error al dia**
     respecte de repetir l’última setmana. Al test, la tria per article baixa de

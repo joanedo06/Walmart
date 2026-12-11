@@ -150,10 +150,14 @@ def figura_importancia_historial(output_dir, model, item_ids):
     return fig
 
 
+_GRIS_AUGMENT_ERROR = "#7a8589"
+
+
 def figura_reduccio_total(scores, dies, *, presentacio=False):
     changes = [dies * float(row["improvement_eur_day"]) for row in scores]
     names = [row["model"] for row in scores]
-    colors = ["#26837d" if value >= 0 else "#bd593c" for value in changes]
+    negative_color = _GRIS_AUGMENT_ERROR if presentacio else "#bd593c"
+    colors = ["#26837d" if value >= 0 else negative_color for value in changes]
     if presentacio:
         labels = {
             "tendencia_preus · boosting_setmanal": "Boosting amb tendència i preus",
@@ -195,7 +199,8 @@ def figura_canvis_per_producte(ranked, dies, *, horitzontal=False):
                                  layout="constrained")
     else:
         fig, axes = plt.subplots(2, 1, figsize=(9, 8), layout="constrained")
-    axes[0].hist(changes[changes < 0], bins=-bins[::-1], color="#b6533c", label="Augment de l’error")
+    negative_color = _GRIS_AUGMENT_ERROR if horitzontal else "#b6533c"
+    axes[0].hist(changes[changes < 0], bins=-bins[::-1], color=negative_color, label="Augment de l’error")
     axes[0].hist(changes[changes > 0], bins=bins, color="#26837d", label="Reducció de l’error")
     axes[0].axvline(0, color="#333333", linewidth=1)
     axes[0].set(title="Distribució per producte",
@@ -209,7 +214,7 @@ def figura_canvis_per_producte(ranked, dies, *, horitzontal=False):
     extremes = top + bottom
     values = [float(row["reduccio_eur"]) for row in extremes]
     bars = axes[1].barh([row["producte"] for row in extremes], values,
-                        color=["#26837d" if value > 0 else "#b6533c" for value in values])
+                        color=["#26837d" if value > 0 else negative_color for value in values])
     axes[1].bar_label(bars, labels=[f"{value:+.0f} €" for value in values], padding=4)
     axes[1].axvline(0, color="#333333", linewidth=1)
     axes[1].invert_yaxis()
