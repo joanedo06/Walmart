@@ -118,6 +118,31 @@ Comparem el boosting amb tendència i vendes recents amb una variant que hi afeg
 
 El MAE s’expressa en unitats per article i dia. Afegir els preus millora 5 dels 12 blocs i, en la mitjana de validació per article, millora 1.378 articles, empitjora 1.418 i empata en 253. Amb un sol model per als 3.049 articles, tendència i vendes recents obté un MAE lleugerament més baix de mitjana tant en validació com al test.
 
+Si sumem les previsions per dia, el MAE de validació del total és de 463,26 unitats amb tendència i vendes recents i de 460,60 si hi afegim els preus. El boosting amb tendència i preus obté 344,07 als mateixos blocs.
+
+### Selecció ampliada per article
+
+Amb la configuració de referència, comparem també els boostings amb esdeveniments i amb tendència i preus per article, als mateixos 12 blocs de validació. El MAE s’expressa en unitats per article i dia.
+
+| Variant | MAE de validació | MAE al test de 28 dies | Articles triats entre 14 candidats |
+| --- | ---: | ---: | ---: |
+| Tendència i vendes recents | 1,0311 | 1,1143 | 1.346 |
+| Tendència i Preus | 1,0771 | 1,1632 | 25 |
+| Esdeveniments | 1,0939 | 1,1747 | 28 |
+
+En ampliar la tria de 12 a 14 candidats, 53 articles passen a una de les variants afegides. El MAE al test de la selecció per article passa d’1,1274 a 1,1279. Si apliquem l’arrodoniment setmanal a les dues variants afegides, el MAE al test baixa a 1,1413 per a tendència i preus i a 1,1552 per a esdeveniments.
+
+### Ajust dels hiperparàmetres del boosting
+
+Provem 27 combinacions amb 7, 15 o 31 fulles, taxes d’aprenentatge de 0,04, 0,07 o 0,10 i 80, 160 o 240 iteracions. Fem una primera selecció als blocs 1, 6 i 12 i comparem dues finalistes i la configuració de referència als 12 blocs. Per al total usem tendència i preus, i per article, tendència i vendes recents. La configuració de 7 fulles, 0,10 i 240 iteracions obté el MAE de validació més baix als dos nivells. L’aturada anticipada es manté desactivada.
+
+| Objectiu | MAE de validació de referència → ajustat | MAE al test de referència → ajustat |
+| --- | ---: | ---: |
+| Total, unitats al dia | 344,07 → 342,67 | 385,55 → 356,41 |
+| Per article, unitats per article i dia | 1,0311 → 1,0296 | 1,1143 → 1,1118 |
+
+Amb els altres hiperparàmetres fixats als valors guanyadors, reduir de 15 a 7 fulles millora 11 dels 12 blocs per article. Augmentar de 160 a 240 iteracions millora 9 dels 12 blocs per al total. La presentació mostra la previsió amb els hiperparàmetres ajustats al test final del total. [Prediccions diàries del test ajustat](../outputs/experiment_2/analisi/test_total_hiperparametres.csv)
+
 ### Boosting per reduir l’error del total diari
 
 El boosting de l’experiment 2 prediu les vendes de cada producte i les suma per dia. El criteri de comparació és el MAE d’aquesta suma, en unitats per dia de botiga. Les variants esdeveniments, tendència, preus, tendència amb preus i conjunt comparteixen els retards d’E2, inclòs `lag_371`. La comparació de 32 i 96 dates de la taula següent correspon a la variant amb preus. Augmenta la mostra de 32 a 96 dates per producte. Després ajusta les previsions amb les vendes recents de cada departament.
