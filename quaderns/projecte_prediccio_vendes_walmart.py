@@ -119,7 +119,38 @@ def _(mo):
         ], widths="equal", align="stretch"),
         mo.md("El codi de dia relaciona les vendes amb el calendari. La setmana comercial "
               "permet assignar el preu a cada article i dia de `CA_2`."),
-        mo.md("### Canvis al gradient boosting · 1:05–1:35"),
+    ])
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack([
+        mo.md("### Variants per al total · 1:05–1:31\n\n"
+              "Exemples il·lustratius per a un article."),
+        mo.hstack([
+            mo.callout(mo.md("**Tendència**\n\nDe 2 a 4 unitats al dia entre dos períodes de 28 dies. "
+                             "El canvi és de **+2 unitats al dia**.")),
+            mo.callout(mo.md("**Preus**\n\nMediana històrica de **3,00 USD** i últim preu de **2,40 USD**.")),
+            mo.callout(mo.md("**Esdeveniments**\n\nFalten **3 dies** per al festiu.")),
+            mo.callout(mo.md("**Tendència i Preus**\n\n**+2 unitats al dia** i últim preu de **2,40 USD**.")),
+        ], widths="equal", align="stretch"),
+        mo.hstack([
+            mo.callout(mo.md("**Conjunt**\n\nCanvi de **+2 unitats al dia**, últim preu de **2,40 USD** "
+                             "i **3 dies** fins al festiu.")),
+            mo.callout(mo.md("**Tendència i vendes recents**\n\nCanvi de **+2 unitats al dia** "
+                             "i vendes en **9 dels últims 14 dies**.")),
+            mo.callout(mo.md("**Tendència, vendes recents i preus**\n\nCanvi de **+2 unitats al dia**, "
+                             "vendes en **9 dels últims 14 dies** i últim preu de **2,40 USD**.")),
+        ], widths="equal", align="stretch"),
+    ])
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack([
+        mo.md("### Canvis al gradient boosting · 1:31–2:01"),
         mo.hstack([
             mo.callout(mo.md("""
             **Entrenament compartit**
@@ -133,6 +164,8 @@ def _(mo):
             Per ajustar els dissabtes, comparem la mediana dels quatre dissabtes observats
             amb la dels quatre dissabtes previstos de cada departament. El quocient entre
             les dues medianes, passat per l’arrel quadrada, corregeix parcialment la previsió.
+
+            Amb **Tendència i Preus**, el MAE del total als 12 blocs passa de **379,41 a 344,07 unitats al dia**.
             """)),
             mo.callout(mo.md("""
             **Previsió diària del total**
@@ -154,30 +187,6 @@ def _(mo):
         així que falten **5 − 3 = 2 unitats**. N’afegim una a dilluns i una a dimarts
         perquè tenen les fraccions més grans (0,7 i 0,6).
         """),
-    ])
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.vstack([
-        mo.md("### Variants del gradient boosting per al total · 1:35–2:01\n\n"
-              "Exemples il·lustratius per a un article."),
-        mo.hstack([
-            mo.callout(mo.md("**Tendència**\n\nDe 2 a 4 unitats al dia entre dos períodes de 28 dies. "
-                             "El canvi és de **+2 unitats al dia**.")),
-            mo.callout(mo.md("**Preus**\n\nMediana històrica de **3,00 USD** i últim preu de **2,40 USD**.")),
-            mo.callout(mo.md("**Esdeveniments**\n\nFalten **3 dies** per al festiu.")),
-            mo.callout(mo.md("**Tendència i Preus**\n\n**+2 unitats al dia** i últim preu de **2,40 USD**.")),
-        ], widths="equal", align="stretch"),
-        mo.hstack([
-            mo.callout(mo.md("**Conjunt**\n\nCanvi de **+2 unitats al dia**, últim preu de **2,40 USD** "
-                             "i **3 dies** fins al festiu.")),
-            mo.callout(mo.md("**Tendència i vendes recents**\n\nCanvi de **+2 unitats al dia** "
-                             "i vendes en **9 dels últims 14 dies**.")),
-            mo.callout(mo.md("**Tendència, vendes recents i preus**\n\nCanvi de **+2 unitats al dia**, "
-                             "vendes en **9 dels últims 14 dies** i últim preu de **2,40 USD**.")),
-        ], widths="equal", align="stretch"),
     ])
     return
 
